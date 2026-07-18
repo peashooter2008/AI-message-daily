@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI 速报 · 2026.07.18 — 今日人工智能行业热点</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=JetBrains+Mono:wght@300;400;500;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0b0a;
+    --bg-2: #111311;
+    --surface: #161816;
+    --ink: #f2efe6;
+    --ink-dim: #8a8a82;
+    --ink-faint: #4a4a44;
+    --line: #1f2220;
+    --line-strong: #2a2d2a;
+    --accent: #d4ff3a;
+    --accent-dim: #a8cc2e;
+    --red: #ff5b3a;
+    --blue: #5ac8ff;
+    --grain-opacity: 0.04;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: var(--grain-opacity);
+    mix-blend-mode: overlay;
+  }
+
+  /* Scanline overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 99;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 2px,
+      rgba(255,255,255,0.012) 2px,
+      rgba(255,255,255,0.012) 3px
+    );
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* === Top status bar === */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(10, 11, 10, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .topbar-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 10px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .brand-dot {
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--accent);
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  .topbar-meta {
+    display: flex;
+    gap: 28px;
+    color: var(--ink-dim);
+  }
+  .topbar-meta span b {
+    color: var(--accent);
+    font-weight: 500;
+    margin-left: 6px;
+  }
+  .topbar-ticker {
+    overflow: hidden;
+    flex: 1;
+    max-width: 520px;
+    color: var(--ink-dim);
+    mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+  }
+  .ticker-track {
+    display: inline-flex;
+    gap: 36px;
+    animation: ticker 60s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .ticker-item::before {
+    content: '◆';
+    color: var(--accent);
+    margin-right: 12px;
+    font-size: 8px;
+    vertical-align: middle;
+  }
+
+  /* === Hero === */
+  .hero {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 80px 32px 60px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: rise 0.8s ease 0.1s forwards;
+  }
+  .hero-eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    max-width: 200px;
+  }
+  .hero-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(56px, 9vw, 144px);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    margin-bottom: 24px;
+    font-variation-settings: 'opsz' 144, 'SOFT' 0;
+    opacity: 0;
+    animation: rise 1s ease 0.2s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+    font-variation-settings: 'opsz' 144, 'SOFT' 100;
+  }
+  .hero-sub {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(18px, 1.6vw, 22px);
+    line-height: 1.45;
+    color: var(--ink-dim);
+    max-width: 720px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: rise 1s ease 0.35s forwards;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    opacity: 0;
+    animation: rise 1s ease 0.5s forwards;
+  }
+  .stat {
+    padding: 24px 24px 24px 0;
+    border-right: 1px solid var(--line);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .stat-num em {
+    color: var(--accent);
+    font-style: italic;
+  }
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    margin-top: 8px;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* === Trend callout === */
+  .trend {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 60px 32px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .trend-grid {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .trend-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    padding-top: 8px;
+    position: sticky;
+    top: 100px;
+  }
+  .trend-label::before {
+    content: '◢';
+    color: var(--accent);
+    margin-right: 8px;
+  }
+  .trend-body {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(22px, 2.2vw, 32px);
+    line-height: 1.4;
+    font-weight: 300;
+    letter-spacing: -0.015em;
+  }
+  .trend-body mark {
+    background: linear-gradient(180deg, transparent 60%, var(--accent) 60%, var(--accent) 90%, transparent 90%);
+    color: var(--ink);
+    padding: 0 2px;
+  }
+  .trend-body em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .trend-meta {
+    margin-top: 32px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .trend-meta span b {
+    color: var(--accent);
+    margin-right: 6px;
+  }
+
+  /* === News section === */
+  .news {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 60px 32px 80px;
+  }
+  .news-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 16px;
+    margin-bottom: 0;
+  }
+  .news-header h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  .news-header h2 em {
+    color: var(--accent);
+    font-style: italic;
+  }
+  .news-header .meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+  }
+
+  /* Featured / Lead news */
+  .lead {
+    display: grid;
+    grid-template-columns: 120px 1fr 360px;
+    gap: 48px;
+    padding: 48px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+    position: relative;
+    transition: background 0.4s ease;
+  }
+  .lead::before {
+    content: '';
+    position: absolute;
+    left: -32px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--accent);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.5s ease;
+  }
+  .lead:hover::before { transform: scaleY(1); }
+  .lead:hover { background: rgba(212, 255, 58, 0.015); }
+
+  .lead-rank {
+    font-family: 'Fraunces', serif;
+    font-size: 88px;
+    line-height: 0.85;
+    font-weight: 300;
+    letter-spacing: -0.04em;
+    color: var(--accent);
+    font-variation-settings: 'opsz' 144;
+  }
+  .lead-rank::before {
+    content: 'No.';
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--ink-dim);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+  .lead-body { padding-top: 16px; }
+  .lead-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding: 4px 10px;
+    border: 1px solid var(--accent-dim);
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+  .lead-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 6px var(--accent);
+  }
+  .lead-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(28px, 3vw, 44px);
+    line-height: 1.1;
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+  .lead-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .lead-summary {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink-dim);
+    max-width: 640px;
+  }
+  .lead-side {
+    border-left: 1px solid var(--line);
+    padding: 16px 0 16px 32px;
+  }
+  .side-block { margin-bottom: 28px; }
+  .side-block:last-child { margin-bottom: 0; }
+  .side-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 6px;
+  }
+  .side-value {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .side-value em {
+    color: var(--accent);
+    font-style: italic;
+  }
+  .side-source {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-dim);
+    line-height: 1.5;
+  }
+  .side-source a {
+    color: var(--accent);
+    border-bottom: 1px dotted var(--accent-dim);
+    transition: opacity 0.2s;
+  }
+  .side-source a:hover { opacity: 0.7; }
+
+  /* Secondary news list */
+  .secondary {
+    padding: 0;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 80px 100px 1fr 280px;
+    gap: 32px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+    position: relative;
+    transition: padding 0.3s ease, background 0.3s ease;
+  }
+  .row:last-child { border-bottom: none; }
+  .row:hover {
+    padding-left: 12px;
+    background: linear-gradient(90deg, rgba(212, 255, 58, 0.02), transparent 60%);
+  }
+  .row::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 32px;
+    bottom: 32px;
+    width: 0;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+  .row:hover::before { width: 3px; }
+
+  .row-rank {
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--ink-dim);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    padding-top: 4px;
+    transition: color 0.3s;
+  }
+  .row:hover .row-rank { color: var(--accent); }
+
+  .row-cat {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    padding-top: 14px;
+    line-height: 1.4;
+  }
+  .row-cat .cat-dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .cat-product { background: var(--accent); }
+  .cat-funding { background: var(--blue); }
+  .cat-research { background: var(--red); }
+  .cat-policy { background: #ff9a3a; }
+
+  .row-body { padding-top: 0; }
+  .row-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .row-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .row-summary {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-dim);
+  }
+
+  .row-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    line-height: 1.6;
+    padding-top: 4px;
+  }
+  .row-meta .meta-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .row-meta .meta-line:last-child { border-bottom: none; }
+  .row-meta .meta-line b {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .row-meta .source a {
+    color: var(--accent);
+    text-transform: none;
+    letter-spacing: 0;
+    border-bottom: 1px dotted var(--accent-dim);
+  }
+  .row-meta .source a:hover { opacity: 0.7; }
+
+  /* === Categories breakdown === */
+  .cats {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 60px 32px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .cats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+  }
+  .cat-card {
+    border-top: 1px solid var(--line-strong);
+    padding-top: 24px;
+    position: relative;
+  }
+  .cat-card::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 0;
+    width: 24px; height: 1px;
+    background: var(--accent);
+  }
+  .cat-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .cat-name {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 8px;
+    letter-spacing: -0.015em;
+  }
+  .cat-name em { color: var(--accent); font-style: italic; }
+  .cat-desc {
+    font-size: 13px;
+    color: var(--ink-dim);
+    line-height: 1.55;
+  }
+
+  /* === Sources === */
+  .sources {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 60px 32px 40px;
+  }
+  .sources-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .sources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px 32px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-dim);
+  }
+  .sources-grid div {
+    padding: 6px 0;
+    border-bottom: 1px dotted var(--line);
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sources-grid div::before {
+    content: counter(src, decimal-leading-zero) ' /';
+    counter-increment: src;
+    color: var(--accent);
+    margin-right: 8px;
+  }
+  .sources-grid { counter-reset: src; }
+  .sources-grid a {
+    color: var(--ink);
+    border-bottom: none;
+    transition: color 0.2s;
+  }
+  .sources-grid a:hover { color: var(--accent); }
+
+  /* === Footer === */
+  footer {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 40px 32px 60px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  footer .sig {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-dim);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  footer .sig b { color: var(--accent); font-weight: 400; }
+
+  /* Reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* === Responsive === */
+  @media (max-width: 1024px) {
+    .topbar-ticker { display: none; }
+    .lead {
+      grid-template-columns: 80px 1fr;
+      gap: 24px;
+    }
+    .lead-side {
+      grid-column: 1 / -1;
+      border-left: none;
+      border-top: 1px solid var(--line);
+      padding: 24px 0 0 0;
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .row {
+      grid-template-columns: 60px 1fr;
+      gap: 16px;
+    }
+    .row-cat {
+      grid-column: 1 / -1;
+      padding-top: 0;
+      padding-bottom: 8px;
+    }
+    .row-meta {
+      grid-column: 1 / -1;
+      padding-top: 16px;
+    }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .hero-stats .stat:nth-child(2) { border-right: none; }
+    .cats-grid { grid-template-columns: repeat(2, 1fr); }
+    .trend-grid { grid-template-columns: 1fr; gap: 24px; }
+  }
+  @media (max-width: 640px) {
+    .topbar-inner { padding: 10px 20px; flex-wrap: wrap; }
+    .topbar-meta { gap: 16px; font-size: 10px; }
+    .hero { padding: 48px 20px 40px; }
+    .trend, .news, .cats, .sources { padding-left: 20px; padding-right: 20px; }
+    .lead { grid-template-columns: 1fr; gap: 16px; padding: 32px 0; }
+    .lead-rank { font-size: 64px; }
+    .lead-side { grid-template-columns: 1fr; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+    .stat { padding: 16px 16px 16px 0; }
+    .stat:nth-child(2), .stat:nth-child(4) { border-right: none; }
+    .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--line); }
+    .cats-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TOP STATUS BAR ============ -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>AI&nbsp;·&nbsp;DAILY&nbsp;DISPATCH</span>
+    </div>
+    <div class="topbar-ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span class="ticker-item">GPT-5.6 family GA</span>
+        <span class="ticker-item">Gemini 3.5 Pro released</span>
+        <span class="ticker-item">Anthropic acquires Vercept</span>
+        <span class="ticker-item">Fireworks AI $1.5B Series D</span>
+        <span class="ticker-item">Gemma 4 open-sourced</span>
+        <span class="ticker-item">GPT-Red revealed</span>
+        <span class="ticker-item">J-space discovered</span>
+        <span class="ticker-item">AI ethics action plan</span>
+        <!-- duplicate for seamless loop -->
+        <span class="ticker-item">GPT-5.6 family GA</span>
+        <span class="ticker-item">Gemini 3.5 Pro released</span>
+        <span class="ticker-item">Anthropic acquires Vercept</span>
+        <span class="ticker-item">Fireworks AI $1.5B Series D</span>
+        <span class="ticker-item">Gemma 4 open-sourced</span>
+        <span class="ticker-item">GPT-Red revealed</span>
+        <span class="ticker-item">J-space discovered</span>
+        <span class="ticker-item">AI ethics action plan</span>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <span>ISSUE<b>№ 199</b></span>
+      <span>DATE<b>2026.07.18</b></span>
+      <span>STATUS<b>LIVE</b></span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-eyebrow">今日 AI 行业速报 · INDUSTRY DISPATCH</div>
+  <h1 class="hero-title">
+    模型战争<br>
+    进入<em>第二幕</em>。
+  </h1>
+  <p class="hero-sub">
+    7 月的第三周，OpenAI、Google、Anthropic、DeepMind 同步落子：新模型家族密集上线，可解释性研究迎来里程碑，安全治理框架从纸面走向执行。本期按重要性梳理 8 条最具影响力的行业动态。
+  </p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num"><em>8</em></div>
+      <div class="stat-label">头条新闻 · Headlines</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4</div>
+      <div class="stat-label">维度覆盖 · Dimensions</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">12+</div>
+      <div class="stat-label">原始来源 · Sources</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num"><em>24h</em></div>
+      <div class="stat-label">时间窗口 · Window</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TREND COMMENTARY ============ -->
+<section class="trend reveal">
+  <div class="trend-grid">
+    <div class="trend-label">今日趋势点评 ·今日<br>Trend Note</div>
+    <div>
+      <p class="trend-body">
+        本周的 AI 行业正在同时经历<em>两件事</em>：前沿实验室用更细的产品矩阵（GPT-5.6 三档、Gemini 3.5 Pro、Fable 5）争夺 API 经济的每一分钱，而真正决定长期走向的<mark>安全与可解释性研究</mark>——GPT-Red 红队、Anthropic 的 J-space、DeepMind 的 Gemma 4 开源——正悄然重新定义"模型能力"本身的边界。
+      </p>
+      <p class="trend-body" style="margin-top: 24px; font-size: clamp(18px, 1.6vw, 22px); color: var(--ink-dim);">
+        与此同时，治理侧不再是口号：中国《国际 AI 伦理治理行动计划》、伊利诺伊州 SB 315、欧盟 Digital Omnibus 同一周落地，标志着 AI 监管从立法阶段正式迈入<em>执行</em>阶段。
+      </p>
+      <div class="trend-meta">
+        <span><b>◆</b>能力竞争</span>
+        <span><b>◆</b>安全研究</span>
+        <span><b>◆</b>治理落地</span>
+        <span><b>◆</b>资本集中</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWS LIST ============ -->
+<section class="news">
+  <div class="news-header reveal">
+    <h2>本期 <em>头条</em> · Top Stories</h2>
+    <div class="meta">按重要性排序 · SORTED BY IMPACT</div>
+  </div>
+
+  <!-- LEAD NEWS No.1 -->
+  <article class="lead reveal">
+    <div class="lead-rank">01</div>
+    <div class="lead-body">
+      <span class="lead-tag">产品发布 · PRODUCT LAUNCH</span>
+      <h3 class="lead-title">
+        OpenAI 发布 <em>GPT-5.6</em> 三档家族与 GPT-Live 实时语音模型
+      </h3>
+      <p class="lead-summary">
+        7 月 9 日，OpenAI 将 GPT-5.6 家族正式 GA，提供 Sol / Terra / Luna 三个变体，全部支持 105 万 token 上下文与 12.8 万 token 输出。Sol 主打旗舰性能，Luna 主打速度与价格，Terra 居中——OpenAI 首次明确放弃"单一旗舰"路线。前一日，GPT-Live 全双工语音模型上线，可在用户说话过程中同时聆听、推理与回应，复杂查询后台路由至 GPT-5.5。
+      </p>
+    </div>
+    <div class="lead-side">
+      <div class="side-block">
+        <div class="side-label">关键数字</div>
+        <div class="side-value"><em>1.05M</em> tokens 上下文</div>
+      </div>
+      <div class="side-block">
+        <div class="side-label">价格区间</div>
+        <div class="side-value">$1 → $30 / M tokens</div>
+      </div>
+      <div class="side-block">
+        <div class="side-label">发布日期</div>
+        <div class="side-value">2026.07.08 — 07.09</div>
+      </div>
+      <div class="side-block">
+        <div class="side-label">信息来源</div>
+        <div class="side-source">
+          <a href="https://www.dutchstartup.ai/en/news/major-model-releases-and-significant-price-cuts-dominate-the-ai-market-in-july" target="_blank" rel="noopener">dutchstartup.ai</a> · OpenAI Blog
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- SECONDARY NEWS -->
+  <div class="secondary">
+
+    <!-- No.2 -->
+    <article class="row reveal">
+      <div class="row-rank">02</div>
+      <div class="row-cat"><span class="cat-dot cat-product"></span>产品发布</div>
+      <div class="row-body">
+        <h3 class="row-title">Google <em>Gemini 3.5 Pro</em> 正式发布：200 万 token 上下文 + 1/4 价</h3>
+        <p class="row-summary">
+          7 月 17 日 Google 正式发布 Gemini 3.5 Pro，完全重新预训练（非 2.5 Pro 微调），提供 200 万 token 上下文，API 输入价仅为 GPT-5.6 Sol 的四分之一。Google 不再追逐 benchmark 第一，而是用价格与长上下文实用性切入企业市场。同期 Google 搜索全面切换至 Gemini 3.5 Flash 摘要。
+        </p>
+      </div>
+      <div class="row-meta">
+        <div class="meta-line"><span>CONTEXT</span><b>2M tokens</b></div>
+        <div class="meta-line"><span>DATE</span><b>2026.07.17</b></div>
+        <div class="meta-line source"><span>SOURCE</span><a href="https://aimatters.co.kr/news-report/aimatters-newsletter/46425/" target="_blank" rel="noopener">AI Matters</a></div>
+      </div>
+    </article>
+
+    <!-- No.3 -->
+    <article class="row reveal">
+      <div class="row-rank">03</div>
+      <div class="row-cat"><span class="cat-dot cat-research"></span>技术突破</div>
+      <div class="row-body">
+        <h3 class="row-title">OpenAI 秘密训练 <em>"超级黑客" GPT-Red</em>：用 AI 攻击 AI</h3>
+        <p class="row-summary">
+          MIT Technology Review 7 月 15 日独家披露：OpenAI 已秘密训练 GPT-Red 模型逾一年，专门用于持续攻击自家其他模型以发现漏洞。GPT-Red 对 GPT-5 的攻击成功率超 90%，对最新 GPT-5.6 降至 23% 以下。OpenAI 定位其为人工红队的自动化辅助工具，将不会公开发布。
+        </p>
+      </div>
+      <div class="row-meta">
+        <div class="meta-line"><span>ATTACK</span><b>90% → 23%</b></div>
+        <div class="meta-line"><span>DATE</span><b>2026.07.15</b></div>
+        <div class="meta-line source"><span>SOURCE</span><a href="https://www.technologyreview.com/" target="_blank" rel="noopener">MIT Tech Review</a></div>
+      </div>
+    </article>
+
+    <!-- No.4 -->
+    <article class="row reveal">
+      <div class="row-rank">04</div>
+      <div class="row-cat"><span class="cat-dot cat-research"></span>技术突破</div>
+      <div class="row-body">
+        <h3 class="row-title">Anthropic 首次窥见 Claude 的<em>隐藏思维空间 J-space</em></h3>
+        <p class="row-summary">
+          Anthropic 研究人员构建 Jacobian lens (J-lens) 工具，首次观察到 Claude 模型内部一个此前未知的"J-space"——存储模型正在"思考"但最终未说出的概念。该发现被视为 AI 可解释性领域的里程碑，使安全对齐从"事后审查输出"转向"思考中干预"成为可能。
+        </p>
+      </div>
+      <div class="row-meta">
+        <div class="meta-line"><span>TOPIC</span><b>Interpretability</b></div>
+        <div class="meta-line"><span>DATE</span><b>2026.07.09-13</b></div>
+        <div class="meta-line source"><span>SOURCE</span><a href="https://transformer-circuits.pub/" target="_blank" rel="noopener">Anthropic Research</a></div>
+      </div>
+    </article>
+
+    <!-- No.5 -->
+    <article class="row reveal">
+      <div class="row-rank">05</div>
+      <div class="row-cat"><span class="cat-dot cat-research"></span>技术突破</div>
+      <div class="row-body">
+        <h3 class="row-title">DeepMind 开源 <em>Gemma 4</em>：12B 砍掉编码器，31B 追平闭源</h3>
+        <p class="row-summary">
+          7 月 10 日 DeepMind 发布 Gemma 4 技术报告（arXiv:2607.02770）。12B 版本移除传统视觉/音频编码器，仅保留 35M 参数投影层实现原生多模态；16GB 显存即可本地跑通"看图+听声+思考"。31B Thinking 在 GPQA Diamond 得分 84.3%（前代 42.4%），全系 Apache 2.0 开源，被视为端侧对云端的"焦土战争"。
+        </p>
+      </div>
+      <div class="row-meta">
+        <div class="meta-line"><span>SCORE</span><b>84.3% GPQA</b></div>
+        <div class="meta-line"><span>DATE</span><b>2026.07.10</b></div>
+        <div class="meta-line source"><span>SOURCE</span><a href="https://arxiv.org/abs/2607.02770" target="_blank" rel="noopener">arXiv:2607.02770</a></div>
+      </div>
+    </article>
+
+    <!-- No.6 -->
+    <article class="row reveal">
+      <div class="row-rank">06</div>
+      <div class="row-cat"><span class="cat-dot cat-funding"></span>融资并购</div>
+      <div class="row-body">
+        <h3 class="row-title">Fireworks AI 完成 <em>15 亿美元 D 轮</em>，估值 175 亿</h3>
+        <p class="row-summary">
+          企业级 AI 工具厂商 Fireworks AI 完成 15.05 亿美元 D 轮融资，估值 175 亿美元，ARR 已超 10 亿美元。Atreides Management、Index Ventures、TCV 领投。同周 Anthropic 收购西雅图 AI 创业公司 Vercept（曾融资 5000 万美元，投资人含 Eric Schmidt、Jeff Dean），强化 Claude Code 生态。
+        </p>
+      </div>
+      <div class="row-meta">
+        <div class="meta-line"><span>RAISE</span><b>$1.5B / $17.5B</b></div>
+        <div class="meta-line"><span>DATE</span><b>2026.07.17</b></div>
+        <div class="meta-line source"><span>SOURCE</span><a href="https://news.crunchbase.com/venture/biggest-funding-rounds-ai-defense-fintech-robotics/" target="_blank" rel="noopener">Crunchbase News</a></div>
+      </div>
+    </article>
+
+    <!-- No.7 -->
+    <article class="row reveal">
+      <div class="row-rank">07</div>
+      <div class="row-cat"><span class="cat-dot cat-product"></span>产品动态</div>
+      <div class="row-body">
+        <h3 class="row-title">OpenAI 首款硬件曝光：<em>AI 家庭伴侣</em>智能音箱，2027 上市</h3>
+        <p class="row-summary">
+          OpenAI 正在研发首款消费级硬件——AI 家庭伴侣智能音箱，可全面调用 ChatGPT 功能矩阵，内置机械元件可产生动态动作，营造"生命感"。最快今年底首秀，2027 年正式上市。但产品面临法律风险：苹果已起诉 OpenAI 及其核心团队，指控其窃取硬件相关知识产权。
+        </p>
+      </div>
+      <div class="row-meta">
+        <div class="meta-line"><span>LAUNCH</span><b>2027</b></div>
+        <div class="meta-line"><span>DATE</span><b>2026.07 报道</b></div>
+        <div class="meta-line source"><span>SOURCE</span><a href="http://m.toutiao.com/group/7663265754619462170/" target="_blank" rel="noopener">央视财经</a></div>
+      </div>
+    </article>
+
+    <!-- No.8 -->
+    <article class="row reveal">
+      <div class="row-rank">08</div>
+      <div class="row-cat"><span class="cat-dot cat-policy"></span>标准规范</div>
+      <div class="row-body">
+        <h3 class="row-title"><em>《国际人工智能伦理治理行动计划》</em>在上海 WAIC 发布</h3>
+        <p class="row-summary">
+          7 月 17 日，2026 世界人工智能大会暨人工智能全球治理高级别会议上，工信部联合相关方共同发布《国际人工智能伦理治理行动计划》。该计划在联合国《未来契约》与《全球数字契约》框架下，围绕 AI 全生命周期伦理治理、风险分类分级防控、敏捷治理机制建设等方向，呼吁各国加强政策协调与实践合作。
+        </p>
+      </div>
+      <div class="row-meta">
+        <div class="meta-line"><span>VENUE</span><b>WAIC 2026</b></div>
+        <div class="meta-line"><span>DATE</span><b>2026.07.17</b></div>
+        <div class="meta-line source"><span>SOURCE</span><a href="http://m.toutiao.com/group/7663591362541011475/" target="_blank" rel="noopener">光明日报</a></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ CATEGORIES ============ -->
+<section class="cats reveal">
+  <div class="cats-grid">
+    <div class="cat-card">
+      <div class="cat-num">01 / 产品发布</div>
+      <div class="cat-name"><em>GPT-5.6</em> × Gemini 3.5 Pro</div>
+      <div class="cat-desc">OpenAI 与 Google 一周内相继发布新一代模型家族，API 价格战全面升级，长上下文与多模态成为标配。</div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-num">02 / 融资并购</div>
+      <div class="cat-name">Fireworks <em>$1.5B</em> + Anthropic 收购</div>
+      <div class="cat-desc">资本继续向推理基础设施与企业级 AI 工具集中；前沿实验室通过 acqui-hire 加速垂直整合开发者生态。</div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-num">03 / 技术突破</div>
+      <div class="cat-name"><em>GPT-Red</em> · J-space · Gemma 4</div>
+      <div class="cat-desc">红队自动化、可解释性新工具、端侧原生多模态——三篇研究分别从安全、透明、效率推动模型边界。</div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-num">04 / 标准规范</div>
+      <div class="cat-name">中国 · 伊利诺伊 · <em>欧盟</em></div>
+      <div class="cat-desc">三地监管同一周落地：伦理行动计划、SB 315 强制第三方审计、EU AI Act Digital Omnibus 修订时间表。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOURCES ============ -->
+<section class="sources reveal">
+  <div class="sources-title">原始信息来源 · All Sources</div>
+  <div class="sources-grid">
+    <div><a href="https://www.dutchstartup.ai/en/news/major-model-releases-and-significant-price-cuts-dominate-the-ai-market-in-july" target="_blank" rel="noopener">dutchstartup.ai — July AI Market</a><span>EN</span></div>
+    <div><a href="https://aimatters.co.kr/news-report/aimatters-newsletter/46425/" target="_blank" rel="noopener">AI Matters Newsletter #189</a><span>KR</span></div>
+    <div><a href="https://www.technologyreview.com/" target="_blank" rel="noopener">MIT Technology Review</a><span>EN</span></div>
+    <div><a href="https://transformer-circuits.pub/" target="_blank" rel="noopener">Anthropic Research Blog</a><span>EN</span></div>
+    <div><a href="https://arxiv.org/abs/2607.02770" target="_blank" rel="noopener">arXiv:2607.02770 — Gemma 4</a><span>EN</span></div>
+    <div><a href="https://news.crunchbase.com/venture/biggest-funding-rounds-ai-defense-fintech-robotics/" target="_blank" rel="noopener">Crunchbase — Weekly Funding</a><span>EN</span></div>
+    <div><a href="https://ai-damn.com/anthropic-bolsters-ai-ambitions-with-vercept-acquisition-1772079763571" target="_blank" rel="noopener">AI DAMN — Vercept Acquisition</a><span>EN</span></div>
+    <div><a href="http://m.toutiao.com/group/7663265754619462170/" target="_blank" rel="noopener">央视财经 — OpenAI 硬件</a><span>CN</span></div>
+    <div><a href="http://m.toutiao.com/group/7663591362541011475/" target="_blank" rel="noopener">光明日报 — AI 伦理行动计划</a><span>CN</span></div>
+    <div><a href="http://m.toutiao.com/group/7663341705790013992/" target="_blank" rel="noopener">AI 周报 2026.07 特刊</a><span>CN</span></div>
+    <div><a href="https://www.mcdonaldhopkins.com/insights/news/illinois-artificial-intelligence-safety-measures-act" target="_blank" rel="noopener">McDonald Hopkins — Illinois SB 315</a><span>EN</span></div>
+    <div><a href="https://www.dlapiper.com/en-fr/insights/publications/law-in-tech/2026/digital-omnibus-on-ai" target="_blank" rel="noopener">DLA Piper — EU AI Act Omnibus</a><span>EN</span></div>
+    <div><a href="https://aisafetychina.com/assets/State-of-AI-Safety-in-China-2026.pdf" target="_blank" rel="noopener">State of AI Safety in China 2026</a><span>EN</span></div>
+    <div><a href="http://m.163.com/dy/article/L243NBHF05118BEE.html" target="_blank" rel="noopener">每日 AIGC 早报 2026.07.18</a><span>CN</span></div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div>© 2026 AI DAILY DISPATCH · Compiled 2026.07.18</div>
+  <div class="sig">A <b>curated</b> dispatch — not financial or legal advice.</div>
+  <div>END · OF · TRANSMISSION ◢</div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  // Subtle parallax on hero title
+  const heroTitle = document.querySelector('.hero-title');
+  if (heroTitle) {
+    document.addEventListener('mousemove', (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 6;
+      const y = (e.clientY / window.innerHeight - 0.5) * 4;
+      heroTitle.style.transform = `translate(${x}px, ${y}px)`;
+    });
+  }
+</script>
+
+</body>
+</html>
