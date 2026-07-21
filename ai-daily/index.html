@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 行业日报 · 2026.07.22</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0d;
+    --bg-elev:#131316;
+    --ink:#f2efe9;
+    --ink-dim:#a8a39a;
+    --ink-mute:#6b6660;
+    --line:#26242a;
+    --accent:#e8a44a;
+    --accent-soft:rgba(232,164,74,.14);
+    --serif:'Fraunces', 'Noto Sans SC', Georgia, serif;
+    --sans:'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --mono:'JetBrains Mono', ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-weight:300;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--accent);color:#1a1208}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 32px;
+    background:rgba(11,11,13,.72);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid transparent;
+    transition:border-color .4s ease, padding .4s ease;
+  }
+  .topbar.scrolled{border-bottom-color:var(--line);padding:12px 32px}
+  .brand{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:19px;
+    letter-spacing:-.01em;
+  }
+  .brand span{color:var(--accent)}
+  .topbar .meta{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--ink-dim);
+    letter-spacing:.08em;
+    text-transform:uppercase;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:flex-end;
+    padding:120px 32px 72px;
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background:
+      radial-gradient(120% 80% at 78% 18%, rgba(232,164,74,.22), transparent 55%),
+      radial-gradient(90% 70% at 12% 92%, rgba(80,60,160,.16), transparent 60%),
+      linear-gradient(180deg, #0b0b0d 0%, #0e0d11 100%);
+  }
+  .hero-bg::after{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(120% 100% at 50% 40%, #000 30%, transparent 80%);
+    -webkit-mask-image:radial-gradient(120% 100% at 50% 40%, #000 30%, transparent 80%);
+  }
+  .hero-inner{
+    position:relative;z-index:2;
+    width:100%;max-width:1180px;margin:0 auto;
+  }
+  .hero-eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--accent);
+    padding:7px 14px;border:1px solid rgba(232,164,74,.35);
+    border-radius:100px;background:var(--accent-soft);
+    margin-bottom:36px;
+    opacity:0;transform:translateY(14px);
+    animation:rise .8s .1s forwards cubic-bezier(.2,.7,.2,1);
+  }
+  .hero-eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+  h1.hero-title{
+    font-family:var(--serif);
+    font-weight:300;
+    font-size:clamp(46px, 8.4vw, 116px);
+    line-height:.96;
+    letter-spacing:-.035em;
+    margin-bottom:34px;
+    max-width:14ch;
+  }
+  h1.hero-title em{
+    font-style:italic;font-weight:400;
+    color:var(--accent);
+    background:linear-gradient(90deg, var(--accent), #f0c878);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .hero-title .line{display:block;overflow:hidden}
+  .hero-title .line span{
+    display:inline-block;transform:translateY(110%);
+    animation:rise-line .95s forwards cubic-bezier(.2,.7,.2,1);
+  }
+  .hero-title .line:nth-child(1) span{animation-delay:.18s}
+  .hero-title .line:nth-child(2) span{animation-delay:.32s}
+  .hero-title .line:nth-child(3) span{animation-delay:.46s}
+  @keyframes rise-line{to{transform:translateY(0)}}
+  .hero-sub{
+    font-size:clamp(16px,1.6vw,20px);
+    color:var(--ink-dim);
+    max-width:54ch;
+    line-height:1.55;
+    opacity:0;transform:translateY(16px);
+    animation:rise .8s .7s forwards cubic-bezier(.2,.7,.2,1);
+  }
+  .hero-sub b{color:var(--ink);font-weight:500}
+  @keyframes rise{to{opacity:1;transform:translateY(0)}}
+
+  .hero-stats{
+    position:absolute;right:32px;bottom:72px;
+    display:flex;gap:48px;z-index:2;
+    opacity:0;animation:rise .8s 1s forwards;
+  }
+  .hero-stats .stat{font-family:var(--mono);text-align:right}
+  .hero-stats .num{font-size:30px;font-weight:500;color:var(--ink);letter-spacing:-.02em}
+  .hero-stats .lbl{font-size:10px;color:var(--ink-mute);letter-spacing:.16em;text-transform:uppercase;margin-top:4px}
+
+  .scroll-cue{
+    position:absolute;left:50%;bottom:28px;transform:translateX(-50%);
+    font-family:var(--mono);font-size:10px;letter-spacing:.2em;
+    color:var(--ink-mute);text-transform:uppercase;
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+    opacity:0;animation:rise 1s 1.3s forwards;
+  }
+  .scroll-cue::after{
+    content:"";width:1px;height:42px;background:linear-gradient(var(--accent),transparent);
+    animation:cue 2.2s infinite;
+  }
+  @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}50.1%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* ---------- Section frame ---------- */
+  .section{
+    padding:96px 32px;
+    border-top:1px solid var(--line);
+  }
+  .section-head{
+    max-width:1180px;margin:0 auto 64px;
+    display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap;
+  }
+  .section-num{
+    font-family:var(--mono);font-size:12px;color:var(--accent);
+    letter-spacing:.2em;
+  }
+  .section-title{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(28px,4vw,44px);
+    letter-spacing:-.02em;line-height:1.1;
+    max-width:18ch;
+  }
+  .section-title em{font-style:italic;color:var(--accent)}
+  .section-note{
+    font-family:var(--mono);font-size:11px;color:var(--ink-mute);
+    letter-spacing:.1em;text-transform:uppercase;
+  }
+
+  /* ---------- News list ---------- */
+  .news{
+    max-width:1180px;margin:0 auto;
+  }
+  .news-item{
+    display:grid;
+    grid-template-columns:90px 1fr 180px;
+    gap:40px;
+    padding:44px 0;
+    border-top:1px solid var(--line);
+    align-items:start;
+    opacity:0;transform:translateY(28px);
+    transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1);
+  }
+  .news-item.in{opacity:1;transform:translateY(0)}
+  .news-item:last-child{border-bottom:1px solid var(--line)}
+  .news-item:hover .news-title{color:var(--accent)}
+  .news-item:hover .news-idx{color:var(--accent)}
+  .news-idx{
+    font-family:var(--serif);font-weight:300;font-style:italic;
+    font-size:42px;line-height:1;color:var(--ink-mute);
+    transition:color .4s ease;
+  }
+  .news-body{min-width:0}
+  .news-tag{
+    display:inline-block;
+    font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--accent);
+    padding:4px 10px;border:1px solid rgba(232,164,74,.3);
+    border-radius:3px;margin-bottom:18px;
+  }
+  .news-tag.t2{color:#9db4ff;border-color:rgba(157,180,255,.28)}
+  .news-tag.t3{color:#8fe0b4;border-color:rgba(143,224,180,.28)}
+  .news-tag.t4{color:#e08fb4;border-color:rgba(224,143,180,.28)}
+  .news-title{
+    font-family:var(--serif);font-weight:500;
+    font-size:clamp(22px,2.4vw,30px);
+    line-height:1.22;letter-spacing:-.01em;
+    margin-bottom:16px;color:var(--ink);
+    transition:color .35s ease;
+  }
+  .news-summary{
+    font-size:16px;line-height:1.7;color:var(--ink-dim);
+    max-width:62ch;
+  }
+  .news-summary b{color:var(--ink);font-weight:500}
+  .news-meta{
+    text-align:right;
+    font-family:var(--mono);font-size:11px;
+  }
+  .news-source{
+    display:block;color:var(--ink-dim);
+    margin-bottom:6px;letter-spacing:.06em;
+  }
+  .news-source a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px;transition:border-color .3s,color .3s}
+  .news-source a:hover{color:var(--accent);border-color:var(--accent)}
+  .news-date{color:var(--ink-mute);letter-spacing:.1em}
+
+  /* ---------- Trend ---------- */
+  .trend{
+    max-width:1180px;margin:0 auto;
+    display:grid;grid-template-columns:1fr 1.4fr;gap:80px;
+    align-items:start;
+  }
+  .trend-label{
+    font-family:var(--mono);font-size:11px;
+    color:var(--accent);letter-spacing:.2em;text-transform:uppercase;
+    margin-bottom:18px;
+  }
+  .trend-h{
+    font-family:var(--serif);font-weight:300;
+    font-size:clamp(32px,4.4vw,56px);
+    line-height:1.05;letter-spacing:-.025em;
+  }
+  .trend-h em{font-style:italic;color:var(--accent)}
+  .trend-body{
+    font-size:18px;line-height:1.75;color:var(--ink-dim);
+    padding-top:14px;
+  }
+  .trend-body p{margin-bottom:20px}
+  .trend-body p:last-child{margin-bottom:0}
+  .trend-body b{color:var(--ink);font-weight:500}
+
+  /* ---------- Footer ---------- */
+  .foot{
+    padding:64px 32px 48px;
+    border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;
+    font-family:var(--mono);font-size:11px;color:var(--ink-mute);
+    letter-spacing:.1em;text-transform:uppercase;
+  }
+  .foot a{color:var(--ink-dim);text-decoration:none;transition:color .3s}
+  .foot a:hover{color:var(--accent)}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:880px){
+    .topbar{padding:14px 20px}
+    .topbar.scrolled{padding:10px 20px}
+    .hero{padding:110px 20px 60px}
+    .hero-stats{display:none}
+    .section{padding:64px 20px}
+    .news-item{grid-template-columns:54px 1fr;gap:20px;padding:32px 0}
+    .news-meta{text-align:left;margin-top:8px}
+    .trend{grid-template-columns:1fr;gap:36px}
+    .foot{padding:48px 20px 36px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="brand">AI<span>·</span>Daily</div>
+  <div class="meta">2026.07.22 · Vol.001</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow"><span class="dot"></span>今日 AI 行业速览</div>
+    <h1 class="hero-title">
+      <span class="line"><span>前沿模型</span></span>
+      <span class="line"><span><em>集体跃迁</em>的</span></span>
+      <span class="line"><span>一周。</span></span>
+    </h1>
+    <p class="hero-sub">
+      7 条今日最值得关注的 AI 动态，覆盖 <b>产品发布、融资并购、技术突破与行业标准</b>。
+      从 OpenAI GPT-5.6 到 GLM 5.2 首破闭源壁垒，从 Anthropic 窥见模型"内心"到欧盟重排 AI Act 时间表。
+    </p>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="num">07</div><div class="lbl">News</div></div>
+    <div class="stat"><div class="num">04</div><div class="lbl">Domains</div></div>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</section>
+
+<!-- NEWS -->
+<section class="section">
+  <div class="section-head">
+    <div>
+      <div class="section-num">01 — 今日要闻</div>
+      <h2 class="section-title">按重要性排序的 <em>七条</em> 行业动态</h2>
+    </div>
+    <div class="section-note">Updated · 22 Jul 2026</div>
+  </div>
+
+  <div class="news">
+
+    <article class="news-item">
+      <div class="news-idx">01</div>
+      <div class="news-body">
+        <span class="news-tag">产品发布</span>
+        <h3 class="news-title">OpenAI 发布 GPT-5.6 家族，同步推出 ChatGPT Work 进军办公场景</h3>
+        <p class="news-summary">旗舰模型 <b>Sol</b> 与 Terra、Luna 三档定位，1.05M 上下文窗口，已被接入 Microsoft 365 Copilot；新推出的 <b>ChatGPT Work</b> 智能体可持续数小时自主完成跨应用工作流，OpenAI 同时上调算力压力预警。</p>
+      </div>
+      <div class="news-meta">
+        <span class="news-source"><a href="https://foxvector.com/stories/019f6e71-d585-0c7a-7239-26c12f8512eb" target="_blank" rel="noopener">Foxvector</a></span>
+        <span class="news-date">JUL 09 · 2026</span>
+      </div>
+    </article>
+
+    <article class="news-item">
+      <div class="news-idx">02</div>
+      <div class="news-body">
+        <span class="news-tag t3">技术突破</span>
+        <h3 class="news-title">GLM 5.2 开源模型在 SWE-Bench Pro 首次击败 GPT-5 与 Claude</h3>
+        <p class="news-summary">智谱 AI 发布 <b>744B 参数 MoE</b>（40B 激活）模型，MIT 协议全量开源，在抗污染的智能体编码基准 SWE-Bench Pro 上取得 <b>68.5%</b>，成为史上首个在该项超越闭源前沿的开源模型，开源-闭源鸿沟被抹平。</p>
+      </div>
+      <div class="news-meta">
+        <span class="news-source"><a href="https://llmcheck.net/blog/state-of-open-source-local-llms-july-2026/" target="_blank" rel="noopener">LLMCheck</a></span>
+        <span class="news-date">JUL 08 · 2026</span>
+      </div>
+    </article>
+
+    <article class="news-item">
+      <div class="news-idx">03</div>
+      <div class="news-body">
+        <span class="news-tag">产品发布</span>
+        <h3 class="news-title">AMD 推出首款机架级 AI 系统 Helios，微软 Meta OpenAI 集体入列客户</h3>
+        <p class="news-summary">Helios 集成 GPU、CPU、网络与软件平台于一体，预计 2026 年大规模部署，AMD 预计自 2027 年起数据中心 AI 业务将贡献 <b>数百亿美元</b>收入，正面挑战英伟达 AI 计算平台主导地位。</p>
+      </div>
+      <div class="news-meta">
+        <span class="news-source"><a href="https://news.ifeng.com/c/8uvwLvWDInZ" target="_blank" rel="noopener">凤凰科技</a></span>
+        <span class="news-date">JUL 20 · 2026</span>
+      </div>
+    </article>
+
+    <article class="news-item">
+      <div class="news-idx">04</div>
+      <div class="news-body">
+        <span class="news-tag t3">技术突破</span>
+        <h3 class="news-title">Anthropic 发现 LLM 内部"J-space"全局工作空间，可读取模型实时思考</h3>
+        <p class="news-summary">通过新工具 <b>Jacobian lens</b>，研究者首次窥见 Claude 内部一个类似人类意识工作空间的区域，可 <b>读取、审计、引导</b> 模型正在推理但未说出的概念，被视作可解释性研究的里程碑。</p>
+      </div>
+      <div class="news-meta">
+        <span class="news-source"><a href="https://transformer-circuits.pub/2026/workspace/index.html" target="_blank" rel="noopener">Anthropic Research</a></span>
+        <span class="news-date">JUL 06 · 2026</span>
+      </div>
+    </article>
+
+    <article class="news-item">
+      <div class="news-idx">05</div>
+      <div class="news-body">
+        <span class="news-tag t2">融资并购</span>
+        <h3 class="news-title">Fireworks AI 获 15 亿美元融资，AI Agent 赛道 7 月吸金 18 亿美元</h3>
+        <p class="news-summary">推理基础设施商 Fireworks AI 完成本周最大单笔融资；同期 AI Agent 初创全月累计 <b>18 亿美元</b>、同比增长 35%，企业自动化方向拿下 58% 资金，资本从横向平台转向垂直行业专家。</p>
+      </div>
+      <div class="news-meta">
+        <span class="news-source"><a href="https://ecosistemastartup.com/fireworks-ai-1-5b-10-megadeals-de-funding-en-julio-2026/" target="_blank" rel="noopener">Ecosistema Startup</a></span>
+        <span class="news-date">JUL 20 · 2026</span>
+      </div>
+    </article>
+
+    <article class="news-item">
+      <div class="news-idx">06</div>
+      <div class="news-body">
+        <span class="news-tag t4">标准规范</span>
+        <h3 class="news-title">欧盟 Digital Omnibus 重排 AI Act 时间表，中国陪伴式 AI 新规正式生效</h3>
+        <p class="news-summary">欧盟将高风险 AI 系统合规截止推迟至 <b>2027 年 12 月</b>，并新增生成式有害内容禁令；中国 7 月 15 日起实施《拟人化 AI 交互服务管理规定》，针对自杀干预、防沉迷、未成年人保护设硬性义务。</p>
+      </div>
+      <div class="news-meta">
+        <span class="news-source"><a href="https://www.dlapiper.com/en-fr/insights/publications/law-in-tech/2026/digital-omnibus-on-ai" target="_blank" rel="noopener">DLA Piper</a></span>
+        <span class="news-date">JUL 02 · 2026</span>
+      </div>
+    </article>
+
+    <article class="news-item">
+      <div class="news-idx">07</div>
+      <div class="news-body">
+        <span class="news-tag t3">技术突破</span>
+        <h3 class="news-title">Google DeepMind 开源 Gemma 4，12B 模型砍掉视觉编码器反超前代</h3>
+        <p class="news-summary">12B 版本以 35M 极简投影层将原始像素与音频直接映射到统一嵌入空间，<b>16GB 显存</b>即可本地跑通多模态；31B Thinking 在 GPQA Diamond 取得 <b>84.3%</b>，较前代近乎翻倍，全系 Apache 2.0 开源。</p>
+      </div>
+      <div class="news-meta">
+        <span class="news-source"><a href="https://arxiv.org/abs/2607.02770" target="_blank" rel="noopener">arXiv 2607.02770</a></span>
+        <span class="news-date">JUL 10 · 2026</span>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- TREND -->
+<section class="section">
+  <div class="trend">
+    <div>
+      <div class="trend-label">今日趋势点评</div>
+      <h2 class="trend-h">前沿正在<em>开源化</em>，资本向<em>基础设施</em>收敛。</h2>
+    </div>
+    <div class="trend-body">
+      <p>
+        本周最具信号意义的不是单一产品，而是 <b>开源模型首次在硬指标上反超闭源前沿</b>——GLM 5.2 与 Gemma 4 同周落地，意味着"闭源溢价"正被快速瓦解，端侧与云端的算力格局将被重写。
+      </p>
+      <p>
+        与此同时，资本正从通用 Agent 平台向 <b>推理基础设施、垂直行业智能体、AI 芯片</b> 三层收敛，Fireworks、AMD Helios、贝莱德为 Meta 数据中心发债 120 亿美元共同指向同一判断：决定未来 18 个月胜负的是算力供给与合规先发，而非模型本身。
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div>AI·Daily · 自动聚合 · 仅供参考</div>
+  <div>Generated 2026.07.22 · <a href="#top">回到顶部 ↑</a></div>
+</footer>
+
+<script>
+  // Topbar shadow on scroll
+  const bar=document.getElementById('topbar');
+  const onScroll=()=>{bar.classList.toggle('scrolled',window.scrollY>20)};
+  window.addEventListener('scroll',onScroll,{passive:true});
+
+  // Reveal on scroll
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+  },{threshold:0.18,rootMargin:'0px 0px -60px 0px'});
+  document.querySelectorAll('.news-item').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
