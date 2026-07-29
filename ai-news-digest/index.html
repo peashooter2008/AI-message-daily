@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 行业热点速递 · 2026.07.30</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700;9..144,900&family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0b;
+    --bg-elev:#121214;
+    --ink:#f4f1ea;
+    --ink-dim:#a8a39a;
+    --ink-mute:#6b6760;
+    --rule:#26241f;
+    --accent:#ff4d2e;
+    --c-reg:#c8ff3a;
+    --c-fund:#ff4d2e;
+    --c-infra:#4ad8ff;
+    --c-comm:#ffb84d;
+    --c-tech:#b388ff;
+    --c-ma:#ff6dc0;
+    --c-prod:#4affa6;
+    --c-res:#ffe14d;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Noto Sans SC','Fraunces',serif;
+    font-weight:300;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* grain overlay */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+    opacity:.04;
+    pointer-events:none;
+    z-index:9999;
+    mix-blend-mode:overlay;
+  }
+
+  /* ---------- MASTHEAD ---------- */
+  .mast{
+    border-bottom:1px solid var(--rule);
+    padding:18px 5vw;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--ink-dim);
+  }
+  .mast .live{display:flex;align-items:center;gap:8px}
+  .mast .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);
+    box-shadow:0 0 0 0 var(--accent);animation:pulse 2s infinite}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(255,77,46,.6)}
+    70%{box-shadow:0 0 0 10px rgba(255,77,46,0)}
+    100%{box-shadow:0 0 0 0 rgba(255,77,46,0)}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:9vh 5vw 7vh;
+    position:relative;
+    border-bottom:1px solid var(--rule);
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"AI";
+    position:absolute;
+    right:-3vw;bottom:-12vh;
+    font-family:'Fraunces',serif;
+    font-weight:900;
+    font-size:42vw;
+    line-height:.8;
+    color:var(--bg-elev);
+    z-index:0;
+    letter-spacing:-.05em;
+    user-select:none;
+  }
+  .hero-inner{position:relative;z-index:1;max-width:1400px}
+  .kicker{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:28px;
+    display:flex;align-items:center;gap:14px;
+  }
+  .kicker::before{content:"";width:42px;height:1px;background:var(--accent)}
+  h1.title{
+    font-family:'Noto Serif SC','Fraunces',serif;
+    font-weight:900;
+    font-size:clamp(2.6rem,7vw,6.2rem);
+    line-height:.98;
+    letter-spacing:-.02em;
+    margin-bottom:32px;
+    max-width:16ch;
+  }
+  h1.title em{
+    font-style:italic;
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    color:var(--accent);
+  }
+  .lede{
+    font-family:'Fraunces',serif;
+    font-weight:300;
+    font-size:clamp(1.05rem,1.6vw,1.4rem);
+    line-height:1.55;
+    color:var(--ink-dim);
+    max-width:54ch;
+    font-style:italic;
+  }
+  .meta-row{
+    margin-top:48px;
+    display:flex;
+    gap:36px;
+    flex-wrap:wrap;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:var(--ink-mute);
+  }
+  .meta-row b{color:var(--ink);font-weight:600;display:block;margin-top:4px;font-size:13px}
+
+  /* ---------- CATEGORY BAR ---------- */
+  .catbar{
+    display:flex;
+    flex-wrap:wrap;
+    border-bottom:1px solid var(--rule);
+    position:sticky;top:0;
+    background:rgba(10,10,11,.92);
+    backdrop-filter:blur(12px);
+    z-index:100;
+  }
+  .catbar a{
+    flex:1;
+    min-width:120px;
+    padding:14px 18px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--ink-mute);
+    text-decoration:none;
+    border-right:1px solid var(--rule);
+    transition:all .25s;
+    text-align:center;
+    position:relative;
+  }
+  .catbar a:last-child{border-right:none}
+  .catbar a:hover{color:var(--ink);background:var(--bg-elev)}
+  .catbar a::before{
+    content:"";display:inline-block;width:6px;height:6px;border-radius:50%;
+    margin-right:8px;vertical-align:middle;transition:transform .25s;
+  }
+  .catbar a[data-c="reg"]::before{background:var(--c-reg)}
+  .catbar a[data-c="fund"]::before{background:var(--c-fund)}
+  .catbar a[data-c="infra"]::before{background:var(--c-infra)}
+  .catbar a[data-c="comm"]::before{background:var(--c-comm)}
+  .catbar a[data-c="tech"]::before{background:var(--c-tech)}
+  .catbar a[data-c="ma"]::before{background:var(--c-ma)}
+  .catbar a[data-c="prod"]::before{background:var(--c-prod)}
+  .catbar a[data-c="res"]::before{background:var(--c-res)}
+  .catbar a:hover::before{transform:scale(1.6)}
+
+  /* ---------- FEED ---------- */
+  .feed{padding:0 5vw 8vh;max-width:1500px;margin:0 auto}
+  .news{
+    display:grid;
+    grid-template-columns:90px 1fr;
+    gap:0;
+    border-bottom:1px solid var(--rule);
+    padding:42px 0;
+    position:relative;
+    opacity:0;
+    transform:translateY(20px);
+    transition:opacity .7s ease,transform .7s ease;
+  }
+  .news.in{opacity:1;transform:translateY(0)}
+  .news:hover{background:linear-gradient(90deg,rgba(255,255,255,.012),transparent)}
+
+  .rank{
+    font-family:'Fraunces',serif;
+    font-weight:900;
+    font-size:clamp(2.4rem,4vw,3.6rem);
+    line-height:1;
+    color:var(--rule);
+    transition:color .3s;
+  }
+  .news:hover .rank{color:var(--accent)}
+
+  .body{padding-left:36px;border-left:1px solid var(--rule);margin-left:-1px}
+
+  .tag{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    font-weight:600;
+    padding:5px 11px;
+    border-radius:2px;
+    margin-bottom:20px;
+  }
+  .tag::before{content:"";width:5px;height:5px;border-radius:50%}
+  .tag[data-c="reg"]{color:var(--c-reg);background:rgba(200,255,58,.08)}
+  .tag[data-c="reg"]::before{background:var(--c-reg)}
+  .tag[data-c="fund"]{color:var(--c-fund);background:rgba(255,77,46,.08)}
+  .tag[data-c="fund"]::before{background:var(--c-fund)}
+  .tag[data-c="infra"]{color:var(--c-infra);background:rgba(74,216,255,.08)}
+  .tag[data-c="infra"]::before{background:var(--c-infra)}
+  .tag[data-c="comm"]{color:var(--c-comm);background:rgba(255,184,77,.08)}
+  .tag[data-c="comm"]::before{background:var(--c-comm)}
+  .tag[data-c="tech"]{color:var(--c-tech);background:rgba(179,136,255,.08)}
+  .tag[data-c="tech"]::before{background:var(--c-tech)}
+  .tag[data-c="ma"]{color:var(--c-ma);background:rgba(255,109,192,.08)}
+  .tag[data-c="ma"]::before{background:var(--c-ma)}
+  .tag[data-c="prod"]{color:var(--c-prod);background:rgba(74,255,166,.08)}
+  .tag[data-c="prod"]::before{background:var(--c-prod)}
+  .tag[data-c="res"]{color:var(--c-res);background:rgba(255,225,77,.08)}
+  .tag[data-c="res"]::before{background:var(--c-res)}
+
+  h2.head{
+    font-family:'Noto Serif SC','Fraunces',serif;
+    font-weight:700;
+    font-size:clamp(1.5rem,2.6vw,2.3rem);
+    line-height:1.18;
+    letter-spacing:-.01em;
+    margin-bottom:16px;
+    color:var(--ink);
+    max-width:30ch;
+  }
+  .news:hover h2.head{color:var(--ink)}
+  h2.head .hl{
+    background:linear-gradient(180deg,transparent 60%,rgba(255,77,46,.22) 60%);
+    padding:0 2px;
+  }
+
+  .summary{
+    font-family:'Fraunces',serif;
+    font-weight:300;
+    font-size:clamp(1rem,1.25vw,1.15rem);
+    line-height:1.6;
+    color:var(--ink-dim);
+    max-width:62ch;
+    margin-bottom:22px;
+  }
+
+  .foot{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    flex-wrap:wrap;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:.05em;
+    color:var(--ink-mute);
+  }
+  .foot .src{
+    color:var(--ink-dim);
+    text-decoration:none;
+    border-bottom:1px solid var(--rule);
+    padding-bottom:2px;
+    transition:all .2s;
+  }
+  .foot .src:hover{color:var(--accent);border-color:var(--accent)}
+  .foot .sep{color:var(--rule)}
+  .foot .date{text-transform:uppercase;letter-spacing:.12em}
+
+  /* ---------- TREND ---------- */
+  .trend{
+    margin:6vh 5vw 0;
+    padding:60px 6vw;
+    background:linear-gradient(135deg,#1a0f0a 0%,#0a0a0b 60%);
+    border:1px solid var(--rule);
+    border-left:4px solid var(--accent);
+    position:relative;
+    overflow:hidden;
+  }
+  .trend::before{
+    content:"TREND";
+    position:absolute;
+    top:-20px;right:20px;
+    font-family:'Fraunces',serif;
+    font-weight:900;
+    font-size:140px;
+    color:rgba(255,77,46,.05);
+    letter-spacing:-.05em;
+    user-select:none;
+  }
+  .trend-label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:22px;
+  }
+  .trend h3{
+    font-family:'Noto Serif SC','Fraunces',serif;
+    font-weight:900;
+    font-size:clamp(1.6rem,3vw,2.4rem);
+    line-height:1.25;
+    margin-bottom:24px;
+    max-width:30ch;
+  }
+  .trend p{
+    font-family:'Fraunces',serif;
+    font-weight:300;
+    font-style:italic;
+    font-size:clamp(1.05rem,1.4vw,1.25rem);
+    line-height:1.7;
+    color:var(--ink-dim);
+    max-width:68ch;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:40px 5vw 60px;
+    border-top:1px solid var(--rule);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:var(--ink-mute);
+  }
+  footer a{color:var(--ink-dim);text-decoration:none}
+  footer a:hover{color:var(--accent)}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:720px){
+    .news{grid-template-columns:60px 1fr;padding:30px 0}
+    .body{padding-left:20px}
+    .rank{font-size:2rem}
+    .catbar a{flex:1 1 33%;min-width:90px;font-size:9px;padding:12px 8px}
+    .hero{padding:7vh 6vw 5vh}
+    .mast{font-size:10px;flex-wrap:wrap;gap:8px}
+  }
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="live"><span class="dot"></span>LIVE WIRE · 实时追踪</div>
+  <div>VOL.07 / ISSUE 30</div>
+  <div>SHANGHAI · 2026.07.30</div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="kicker">AI 行业每日简报 · DAILY DIGEST</div>
+    <h1 class="title">今日 AI<br>风口<em>速递</em></h1>
+    <p class="lede">监管框架落地、资本连环押注、算力基础设施军备升级——AI 产业正从"模型竞赛"全面转入"规则、能源与生态"的系统性博弈。</p>
+    <div class="meta-row">
+      <div>覆盖维度<b>4 大类</b></div>
+      <div>精选条目<b>8 条</b></div>
+      <div>信息来源<b>12+ 媒体</b></div>
+      <div>更新时间<b>07.30 14:00 CST</b></div>
+    </div>
+  </div>
+</section>
+
+<nav class="catbar">
+  <a href="#n1" data-c="reg">监管规范</a>
+  <a href="#n2" data-c="fund">融资并购</a>
+  <a href="#n3" data-c="infra">基础设施</a>
+  <a href="#n4" data-c="comm">商业博弈</a>
+  <a href="#n5" data-c="tech">技术突破</a>
+  <a href="#n6" data-c="ma">行业并购</a>
+  <a href="#n7" data-c="prod">产品发布</a>
+  <a href="#n8" data-c="res">研究论文</a>
+</nav>
+
+<main class="feed">
+
+  <!-- 1 -->
+  <article class="news" id="n1">
+    <div class="rank">01</div>
+    <div class="body">
+      <span class="tag" data-c="reg">监管规范 · REGULATION</span>
+      <h2 class="head">美欧联合发布 <span class="hl">AISS 跨大西洋 AI 监管框架</span>，强制第三方安全审计</h2>
+      <p class="summary">7 月 25 日，美欧共同推出首个具法律约束力的跨大西洋 AI 监管框架 AISS，覆盖约 8 亿人口与全球两大 AI 市场，要求"基础性"与"高风险"AI 系统在部署前必须通过独立第三方安全审计，并公开训练数据来源与失效模式，标志着西方 AI 自我监管时代结束。</p>
+      <div class="foot">
+        <a class="src" href="https://aifreetool.site/the-us-and-eu-just-agreed-on-how-to-regulate-ai-here-is-what-actually-changes/industry-trends/" target="_blank" rel="noopener">aifreetool.site</a>
+        <span class="sep">/</span>
+        <span class="date">2026.07.25</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- 2 -->
+  <article class="news" id="n2">
+    <div class="rank">02</div>
+    <div class="body">
+      <span class="tag" data-c="fund">融资事件 · FUNDING</span>
+      <h2 class="head">英伟达斥资 <span class="hl">约 50 亿美元</span>战略投资 SSI，押注 Ilya Sutskever 新路线</h2>
+      <p class="summary">英伟达向前 OpenAI 首席科学家 Ilya Sutskever 创办的 Safe Superintelligence（SSI）投资约 50 亿美元，并授予其下一代 Vera Rubin 平台使用权。值得注意的是，SSI 至今未发布任何产品或公开研究，本轮属"押注人与方向"的纯粹研究押注，也引发市场对"循环融资"依赖网络的质疑。</p>
+      <div class="foot">
+        <a class="src" href="https://finance.ifeng.com/c/8v7e3HbCoDM" target="_blank" rel="noopener">第一财经 / ifeng</a>
+        <span class="sep">/</span>
+        <span class="date">2026.07.28</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- 3 -->
+  <article class="news" id="n3">
+    <div class="rank">03</div>
+    <div class="body">
+      <span class="tag" data-c="infra">基础设施 · INFRASTRUCTURE</span>
+      <h2 class="head">OpenAI 公布 <span class="hl">Project Camellia</span>，300 亿美元自建 3.2GW 乔治亚数据中心</h2>
+      <p class="summary">7 月 22 日，OpenAI 宣布在佐治亚州 Effingham 县自建首个完全自主设计的数据中心园区，总投资将超 300 亿美元、规划 3.2GW 电力，预计 2028–2032 年分阶段交付。该事件表明：制约 AI 发展的核心瓶颈已从算力资本转向"能源供给"，长周期基础设施成为新护城河。</p>
+      <div class="foot">
+        <a class="src" href="https://nyweekly.com/tech/ai-competition-july-2026-gpt-56-project-camellia-apple-openai/" target="_blank" rel="noopener">NY Weekly</a>
+        <span class="sep">/</span>
+        <span class="date">2026.07.22</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- 4 -->
+  <article class="news" id="n4">
+    <div class="rank">04</div>
+    <div class="body">
+      <span class="tag" data-c="comm">商业博弈 · COMMERCE</span>
+      <h2 class="head">苹果起诉 OpenAI 并宣布新版 Siri <span class="hl">改用 Google Gemini</span></h2>
+      <p class="summary">7 月 10 日，苹果对 OpenAI 提起联邦商业秘密诉讼，并同时确认重构版 Siri 将运行于 Google Gemini 而非 ChatGPT，终结双方两年的高调合作。此举重塑了消费级 AI 入口的格局，也使苹果在 AI 助理赛道重新站队。</p>
+      <div class="foot">
+        <a class="src" href="https://nyweekly.com/tech/ai-competition-july-2026-gpt-56-project-camellia-apple-openai/" target="_blank" rel="noopener">NY Weekly</a>
+        <span class="sep">/</span>
+        <span class="date">2026.07.10</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- 5 -->
+  <article class="news" id="n5">
+    <div class="rank">05</div>
+    <div class="body">
+      <span class="tag" data-c="tech">技术突破 · BREAKTHROUGH</span>
+      <h2 class="head">月之暗面开源 <span class="hl">Kimi K3：2.8 万亿参数</span>、百万 token 上下文</h2>
+      <p class="summary">7 月 16 日发布、7 月 27 日正式开放权重的 Kimi K3，成为迄今最大的开源权重模型，性能与 Claude Fable 5 相当、成本仅为其三分之一。《Nature》评价其为"自 DeepSeek 之后的又一个 Sputnik 时刻"，发布三天后因需求过载暂停新用户注册。</p>
+      <div class="foot">
+        <a class="src" href="https://agent.csdn.net/6a66d75910ee7a33f292c79e.html" target="_blank" rel="noopener">CSDN AI Agent 日报</a>
+        <span class="sep">/</span>
+        <span class="date">2026.07.27</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- 6 -->
+  <article class="news" id="n6">
+    <div class="rank">06</div>
+    <div class="body">
+      <span class="tag" data-c="ma">行业并购 · M&amp;A</span>
+      <h2 class="head">MGX 财团完成 <span class="hl">400 亿美元收购 Aligned 数据中心</span>，史上最大数字基建交易之一</h2>
+      <p class="summary">由阿联酋 MGX、AI 基础设施合伙企业 AIP 与贝莱德旗下 GIP 组成的财团，以约 400 亿美元企业价值完成对 Aligned Data Centers 的 100% 收购，覆盖 51 个园区、6.4GW 容量，并追加 50 亿美元增长资本扩张 AI 算力，凸显全球资本对 AI 物理底座的高度争夺。</p>
+      <div class="foot">
+        <a class="src" href="https://www.middleeastainews.com/p/mgx-led-consortium-completes-40-billion" target="_blank" rel="noopener">Middle East AI News</a>
+        <span class="sep">/</span>
+        <span class="date">2026.07.21</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- 7 -->
+  <article class="news" id="n7">
+    <div class="rank">07</div>
+    <div class="body">
+      <span class="tag" data-c="prod">产品发布 · PRODUCT</span>
+      <h2 class="head">GPT-5.6 / Claude Opus 5 / Gemini 3.6 Flash <span class="hl">同期混战</span>，市场转向"成本效率"</h2>
+      <p class="summary">7 月 9–24 日期间，OpenAI、Anthropic、Google 几乎同步发布新一代旗舰模型，史无前例地形成"同日竞技"。Claude Fable 5 以 80.3% 重夺 SWE-Bench Pro 编码榜首，GPT-5.6 Sol 主攻数学与代理任务，Gemini 3.6 Flash 以 17% 的 token 节省主打性价比——行业从"性能 max"全面转向"按任务分层"的精细化竞争。</p>
+      <div class="foot">
+        <a class="src" href="https://policy.economy.ac/news/2026/07/202607289603" target="_blank" rel="noopener">policy.economy.ac</a>
+        <span class="sep">/</span>
+        <a class="src" href="https://www.upgrad.com/blog/this-month-in-ai-biggest-ai-launches-july-2026/" target="_blank" rel="noopener">upGrad</a>
+        <span class="sep">/</span>
+        <span class="date">2026.07.09–24</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- 8 -->
+  <article class="news" id="n8">
+    <div class="rank">08</div>
+    <div class="body">
+      <span class="tag" data-c="res">研究论文 · RESEARCH</span>
+      <h2 class="head">Anthropic 发现 LLM 中的 <span class="hl">"J-space" 全局工作空间</span>，可读取与引导模型思维</h2>
+      <p class="summary">Anthropic 在 transformer-circuits.pub 发表可解释性研究，发现语言模型中自然涌现出类似人脑"全局工作空间"的活跃推理区（命名为 J-space），使研究者能够读取、审计并引导 Claude 当下"正在思考"的内容，为前沿模型可靠性治理提供了新的机制性工具。</p>
+      <div class="foot">
+        <a class="src" href="https://transformer-circuits.pub/2026/workspace/index.html" target="_blank" rel="noopener">transformer-circuits.pub</a>
+        <span class="sep">/</span>
+        <a class="src" href="https://www.jls42.org/en/news/ia-actualites-6-jul-2026" target="_blank" rel="noopener">JLS42</a>
+        <span class="sep">/</span>
+        <span class="date">2026.07.06</span>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<section class="trend">
+  <div class="trend-label">◆ 今日趋势点评 · TODAY'S TAKE</div>
+  <h3>从"模型之争"到"规则、能源与生态"的系统性博弈</h3>
+  <p>今日八条新闻共同指向一个清晰信号：AI 产业竞争的主战场已从单一模型性能，迁移至监管话语权、能源基础设施与开源生态三条战线。美欧 AISS 框架与中国 WAIC《国际人工智能伦理治理行动计划》同期落地，意味着"合规"正成为新的市场准入门槛；而英伟达—SSI、MGX—Aligned、OpenAI—Camellia 三笔合计逾 750 亿美元的资本流向，则表明真正稀缺的不再是算法，而是电力、数据中心与可被信任的研究路线——产业进入"重资产 + 重规则"的新阶段。</p>
+</section>
+
+<footer>
+  <div>AI NEWS DIGEST · 自动汇编自公开来源</div>
+  <div>信息以原文为准 · 仅供参考</div>
+  <div><a href="#top">↑ 回到顶部</a></div>
+</footer>
+
+<script>
+  // staggered reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){
+        setTimeout(()=>e.target.classList.add('in'), i*60);
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.12, rootMargin:"0px 0px -60px 0px"});
+  document.querySelectorAll('.news').forEach(n=>io.observe(n));
+
+  // smooth active state on catbar
+  const cats = document.querySelectorAll('.catbar a');
+  const sections = document.querySelectorAll('.news');
+  const spy = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        cats.forEach(c=>c.style.color='');
+        const active = document.querySelector(`.catbar a[href="#${e.target.id}"]`);
+        if(active) active.style.color = 'var(--ink)';
+      }
+    });
+  },{threshold:.5});
+  sections.forEach(s=>spy.observe(s));
+</script>
+</body>
+</html>
