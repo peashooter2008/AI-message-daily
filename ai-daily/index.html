@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI DAILY · 2026.08.02 — 今日 AI 行业热点</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700;9..144,900&family=JetBrains+Mono:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0b0d;
+    --bg-2:#101216;
+    --ink:#f4f1ea;
+    --ink-dim:#9a958a;
+    --ink-faint:#5c584f;
+    --accent:#d4ff3a;
+    --accent-2:#ff5b3a;
+    --rule:#26272b;
+    --card:#131418;
+    --serif:"Fraunces","Noto Serif SC",serif;
+    --mono:"JetBrains Mono",ui-monospace,monospace;
+    --sc:"Noto Serif SC",serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:var(--sc);}
+  body{
+    background-image:
+      radial-gradient(1200px 600px at 80% -10%, rgba(212,255,58,0.06), transparent 60%),
+      radial-gradient(900px 500px at -10% 30%, rgba(255,91,58,0.05), transparent 60%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  /* grain overlay */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity:0.4;pointer-events:none;mix-blend-mode:overlay;z-index:1;
+  }
+  /* scanline */
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:2;
+    background:repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0 1px, transparent 1px 3px);
+  }
+
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px;position:relative;z-index:3}
+
+  /* ===== Header ===== */
+  header{
+    border-bottom:1px solid var(--rule);
+    padding:18px 0;
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(10,11,13,0.72);
+  }
+  .header-row{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{display:flex;align-items:baseline;gap:14px}
+  .brand .mark{
+    font-family:var(--serif);font-weight:900;font-style:italic;
+    font-size:30px;letter-spacing:-0.02em;
+    background:linear-gradient(120deg,var(--accent) 0%, #fff 60%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .brand .tag{font-family:var(--mono);font-size:11px;color:var(--ink-dim);letter-spacing:0.18em;text-transform:uppercase}
+  .meta-strip{display:flex;align-items:center;gap:18px;font-family:var(--mono);font-size:11px;color:var(--ink-dim);letter-spacing:0.12em;text-transform:uppercase}
+  .meta-strip .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+  /* ticker */
+  .ticker{
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    overflow:hidden;white-space:nowrap;background:rgba(0,0,0,0.3);
+    margin-top:14px;
+  }
+  .ticker-track{display:inline-block;padding:9px 0;animation:scroll 60s linear infinite;font-family:var(--mono);font-size:12px;color:var(--ink-dim);letter-spacing:0.08em}
+  .ticker-track span{margin:0 28px}
+  .ticker-track .hl{color:var(--accent)}
+  @keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+  /* ===== Hero ===== */
+  .hero{padding:80px 0 60px;border-bottom:1px solid var(--rule);position:relative}
+  .hero .eyebrow{
+    font-family:var(--mono);font-size:12px;color:var(--accent);
+    letter-spacing:0.3em;text-transform:uppercase;margin-bottom:28px;
+    display:flex;align-items:center;gap:14px;
+  }
+  .hero .eyebrow::before{content:"";width:48px;height:1px;background:var(--accent)}
+  .hero h1{
+    font-family:var(--serif);font-weight:900;font-style:italic;
+    font-size:clamp(48px,8.2vw,124px);line-height:0.92;letter-spacing:-0.035em;
+    margin-bottom:36px;
+  }
+  .hero h1 .em{color:var(--accent)}
+  .hero h1 .out{-webkit-text-stroke:1.5px var(--ink);color:transparent;font-style:normal}
+  .hero .lede{
+    font-family:var(--sc);font-size:19px;line-height:1.7;color:var(--ink-dim);
+    max-width:720px;font-weight:400;
+  }
+  .hero .lede strong{color:var(--ink);font-weight:600}
+  .hero .stamp{
+    position:absolute;top:80px;right:0;
+    font-family:var(--mono);font-size:11px;color:var(--ink-faint);
+    text-align:right;line-height:1.8;letter-spacing:0.1em;
+    border-left:1px solid var(--rule);padding-left:20px;
+  }
+  .hero .stamp b{color:var(--accent);font-weight:500}
+
+  /* ===== Section labels ===== */
+  .sect-label{
+    display:flex;align-items:baseline;justify-content:space-between;
+    padding:60px 0 24px;border-bottom:1px dashed var(--rule);margin-bottom:8px;
+  }
+  .sect-label .l{font-family:var(--mono);font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:var(--ink-dim)}
+  .sect-label .l b{color:var(--accent);font-weight:500}
+  .sect-label .r{font-family:var(--mono);font-size:11px;color:var(--ink-faint);letter-spacing:0.15em}
+
+  /* ===== News list ===== */
+  .news{display:flex;flex-direction:column}
+  .news-item{
+    display:grid;grid-template-columns:90px 1fr 220px;gap:32px;
+    padding:38px 0;border-bottom:1px solid var(--rule);
+    align-items:start;position:relative;
+    transition:transform .4s cubic-bezier(.2,.7,.2,1), background .4s;
+  }
+  .news-item:hover{transform:translateX(8px)}
+  .news-item:hover .num{color:var(--accent)}
+  .news-item .num{
+    font-family:var(--serif);font-weight:900;font-style:italic;
+    font-size:56px;line-height:0.9;color:var(--ink-faint);
+    transition:color .3s;letter-spacing:-0.04em;
+  }
+  .news-item .body{padding-top:6px}
+  .news-item .cat{
+    display:inline-block;font-family:var(--mono);font-size:10px;
+    letter-spacing:0.2em;text-transform:uppercase;color:var(--bg);
+    background:var(--accent);padding:4px 9px;margin-bottom:14px;font-weight:700;
+  }
+  .news-item .cat.funding{background:var(--accent-2);color:#fff}
+  .news-item .cat.policy{background:var(--ink);color:var(--bg)}
+  .news-item .cat.research{background:#5b8cff;color:#fff}
+  .news-item .cat.product{background:var(--accent)}
+  .news-item h3{
+    font-family:var(--sc);font-weight:900;font-size:27px;line-height:1.28;
+    letter-spacing:-0.01em;margin-bottom:14px;color:var(--ink);
+  }
+  .news-item h3 .en{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--accent);font-size:0.85em}
+  .news-item p{
+    font-family:var(--sc);font-size:15.5px;line-height:1.75;color:var(--ink-dim);
+    max-width:640px;
+  }
+  .news-item p b{color:var(--ink);font-weight:600}
+  .news-item .src{
+    font-family:var(--mono);font-size:11px;color:var(--ink-faint);
+    text-align:right;line-height:1.9;letter-spacing:0.08em;padding-top:8px;
+  }
+  .news-item .src .label{color:var(--ink-dim);text-transform:uppercase;font-size:10px;letter-spacing:0.2em}
+  .news-item .src a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent);padding-bottom:1px;word-break:break-all}
+  .news-item .src a:hover{color:#fff;border-color:#fff}
+
+  /* ===== Trend commentary ===== */
+  .trend{
+    margin:90px 0 60px;padding:64px 56px;position:relative;
+    background:
+      linear-gradient(135deg, rgba(212,255,58,0.08) 0%, rgba(255,91,58,0.05) 100%),
+      var(--card);
+    border:1px solid var(--rule);
+  }
+  .trend::before{
+    content:"TREND";position:absolute;top:-12px;left:32px;
+    background:var(--bg);padding:0 14px;font-family:var(--mono);
+    font-size:11px;letter-spacing:0.4em;color:var(--accent);font-weight:700;
+  }
+  .trend h2{
+    font-family:var(--serif);font-weight:900;font-style:italic;
+    font-size:clamp(30px,4vw,52px);line-height:1.05;letter-spacing:-0.02em;
+    margin-bottom:28px;
+  }
+  .trend h2 .em{color:var(--accent)}
+  .trend p{
+    font-family:var(--sc);font-size:17px;line-height:1.85;color:var(--ink);
+    max-width:880px;
+  }
+  .trend p + p{margin-top:18px}
+  .trend .signature{
+    margin-top:32px;font-family:var(--mono);font-size:11px;color:var(--ink-faint);
+    letter-spacing:0.15em;text-transform:uppercase;
+  }
+
+  /* ===== Footer ===== */
+  footer{border-top:1px solid var(--rule);padding:40px 0 60px;margin-top:40px}
+  .foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+  .foot-row .l{font-family:var(--mono);font-size:11px;color:var(--ink-faint);letter-spacing:0.15em;text-transform:uppercase}
+  .foot-row .r{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--ink-dim)}
+
+  /* ===== Reveal animations ===== */
+  .reveal{opacity:0;transform:translateY(24px);animation:reveal .9s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes reveal{to{opacity:1;transform:translateY(0)}}
+  .d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.25s}
+  .d4{animation-delay:.35s}.d5{animation-delay:.45s}.d6{animation-delay:.55s}
+  .d7{animation-delay:.65s}.d8{animation-delay:.75s}
+
+  @media (max-width:880px){
+    .wrap{padding:0 20px}
+    .news-item{grid-template-columns:50px 1fr;gap:18px;padding:28px 0}
+    .news-item .src{text-align:left;grid-column:1/-1;padding-top:6px;border-top:1px dashed var(--rule);margin-top:8px}
+    .news-item .num{font-size:38px}
+    .news-item h3{font-size:21px}
+    .hero{padding:50px 0 40px}
+    .hero .stamp{position:static;border-left:none;padding-left:0;margin-top:20px;text-align:left}
+    .trend{padding:40px 28px;margin:60px 0 40px}
+    .brand .tag{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="header-row">
+      <div class="brand">
+        <span class="mark">AI Daily</span>
+        <span class="tag">／ 行业观察 · Industry Brief</span>
+      </div>
+      <div class="meta-strip">
+        <span class="dot"></span>
+        <span>LIVE · 2026.08.02</span>
+        <span>SHANGHAI</span>
+      </div>
+    </div>
+    <div class="ticker">
+      <div class="ticker-track">
+        <span class="hl">▲ ASTRA</span><span>攻克十道数学开放难题，含 27 年未解的非 sofic 群构造</span>
+        <span class="hl">▲ SPACEX × xAI</span><span>1250 亿美元估值收购落地</span>
+        <span class="hl">▲ EU AI ACT</span><span>8 月 2 日全面生效，最高罚款全球营收 7%</span>
+        <span class="hl">▲ CLAUDE OPUS 5</span><span>半价逼近 Mythos 级性能</span>
+        <span class="hl">▲ FUNDING</span><span>单日数十亿美元融资井喷</span>
+        <span class="hl">▲ ASTRA</span><span>攻克十道数学开放难题，含 27 年未解的非 sofic 群构造</span>
+        <span class="hl">▲ SPACEX × xAI</span><span>1250 亿美元估值收购落地</span>
+        <span class="hl">▲ EU AI ACT</span><span>8 月 2 日全面生效，最高罚款全球营收 7%</span>
+        <span class="hl">▲ CLAUDE OPUS 5</span><span>半价逼近 Mythos 级性能</span>
+        <span class="hl">▲ FUNDING</span><span>单日数十亿美元融资井喷</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="eyebrow reveal d1">Vol. 082 — Today in AI</div>
+    <h1 class="reveal d2">
+      技术突破<span class="em">·</span><br>
+      <span class="out">资本重组</span><br>
+      监管<span class="em">落地</span>
+    </h1>
+    <p class="lede reveal d3">
+      2026 年 8 月 2 日，AI 行业在 <strong>同一天</strong> 迎来三条平行主线：OpenAI 未公开模型 Astra 在纯数学领域拿下 27 年未解的标志性难题；SpaceX 以 <strong>1250 亿美元</strong> 估值吞并 xAI，Musk 的 AI 版图并入上市前夜；欧盟《AI 法案》多数条款今日全面生效，全球 AI 商业化的合规方程式被正式改写。
+    </p>
+    <div class="stamp reveal d3">
+      ISSUE / <b>082</b><br>
+      DATE  / 2026·08·02<br>
+      ITEMS / <b>08</b><br>
+      CURATED / SHANGHAI
+    </div>
+  </section>
+
+  <div class="sect-label">
+    <span class="l"><b>Top Stories</b> ／ 按重要性排序</span>
+    <span class="r">SORTED BY IMPACT ↘</span>
+  </div>
+
+  <!-- NEWS LIST -->
+  <section class="news">
+
+    <article class="news-item reveal d1">
+      <div class="num">01</div>
+      <div class="body">
+        <span class="cat research">Research</span>
+        <h3>OpenAI 未公开模型 Astra 攻克十道数学开放难题 <span class="en">／ Non-sofic groups exist</span></h3>
+        <p>Astra 内部版本一次性产出十项纯数学与理论计算机科学新结果，包括 <b>首次构造出非 sofic 群</b>（Gromov 1999 年提出、悬置 27 年）、推翻 Connes 刚性猜想、改进 1978 年以来高维球填充密度上界等。每题附 <b>Lean 4 机器可验证证书</b>，全部计算成本仅约 2000 美元。</p>
+      </div>
+      <div class="src">
+        <div class="label">Source</div>
+        <a href="https://openai.com/index/ten-advances-in-mathematics/" target="_blank" rel="noopener">openai.com</a><br>
+        <a href="https://thenextweb.com/news/openai-astra-model-ten-math-proofs-non-sofic-groups" target="_blank" rel="noopener">thenextweb.com</a>
+      </div>
+    </article>
+
+    <article class="news-item reveal d2">
+      <div class="num">02</div>
+      <div class="body">
+        <span class="cat funding">M&amp;A</span>
+        <h3>SpaceX 收购 xAI，估值 1250 亿美元 <span class="en">／ Musk consolidates AI empire</span></h3>
+        <p>SpaceX 确认收购 Musk 创立的 AI 公司 xAI，交易对 xAI 估值 <b>1250 亿美元</b>、对 SpaceX 估值 <b>1 万亿美元</b>，使其成为有史以来估值最高的私人公司。Musk 称合并将打造"创新引擎"，把 AI、火箭、星链与媒体置于同一屋檐下；Tesla 此前已向 xAI 注资 20 亿美元，分析认为此举为 SpaceX 上市铺路。</p>
+      </div>
+      <div class="src">
+        <div class="label">Source</div>
+        <a href="https://www.bbc.com/news/articles/cq6vnrye06po" target="_blank" rel="noopener">bbc.com</a><br>
+        <a href="https://metaworld.media/story/SpaceX_Expands_Its_Horizons__Acquires_Elon_Musk_s_AI_Venture_xAI" target="_blank" rel="noopener">metaworld.media</a>
+      </div>
+    </article>
+
+    <article class="news-item reveal d3">
+      <div class="num">03</div>
+      <div class="body">
+        <span class="cat policy">Policy</span>
+        <h3>欧盟《AI 法案》8 月 2 日全面生效 <span class="en">／ EU AI Act enters full force</span></h3>
+        <p>欧盟宣布自 8 月 2 日起扩大《AI 法案》适用范围：聊天机器人须告知用户在与 AI 交互，深度伪造内容必须标识并带机器可读标记；欧洲 AI 办公室可对 <b>通用 AI 模型提供商</b> 执行监管，先进 GPAI 须履行系统性风险防范义务。违规最高罚款 <b>3500 万欧元或全球年营收 7%</b>。</p>
+      </div>
+      <div class="src">
+        <div class="label">Source</div>
+        <a href="http://m.toutiao.com/group/7668852062880383507/" target="_blank" rel="noopener">新华社 / 新华网</a><br>
+        <a href="https://informedclearly.com/en/ai/56071/eu-ai-act-enforcement-global-impact-2026" target="_blank" rel="noopener">informedclearly.com</a>
+      </div>
+    </article>
+
+    <article class="news-item reveal d4">
+      <div class="num">04</div>
+      <div class="body">
+        <span class="cat product">Product</span>
+        <h3>Anthropic 发布 Claude Opus 5 <span class="en">／ Half the cost, near-Mythos intelligence</span></h3>
+        <p>Anthropic 以 5/25 美元每百万 token 的不变价格推出 Claude Opus 5，引入五档 effort 调节旋钮（low→max）与 100 万 token 上下文。在 CursorBench 3.2 上 <b>以一半成本逼近 Mythos 级 Fable 5 的峰值</b>，ARC-AGI 3 得分为次优模型的 3 倍，成为 Claude Max 默认模型。</p>
+      </div>
+      <div class="src">
+        <div class="label">Source</div>
+        <a href="https://www.anthropic.com/news/claude-opus-5" target="_blank" rel="noopener">anthropic.com</a><br>
+        <a href="https://thursdai.news/releases/2026-07" target="_blank" rel="noopener">thursdai.news</a>
+      </div>
+    </article>
+
+    <article class="news-item reveal d5">
+      <div class="num">05</div>
+      <div class="body">
+        <span class="cat funding">Funding</span>
+        <h3>AI 单日融资井喷：芯片、算力、智能体全线吸金 <span class="en">／ Capital floods infrastructure</span></h3>
+        <p>8 月 1 日单日涌现多笔重磅融资：推理芯片公司 <b>Etched</b> C 轮 3 亿美元，估值从 50 亿翻倍至 <b>103 亿美元</b>；AI 云服务商 <b>Fluidstack</b> A 轮 8.3 亿美元（估值 75 亿）；西班牙模型压缩公司 Multiverse Computing C 轮 5.7 亿美元；3D 资产生成 Meshy B 轮 4 亿美元；机器人 Genesis AI 洽谈 5 亿美元融资。</p>
+      </div>
+      <div class="src">
+        <div class="label">Source</div>
+        <a href="http://m.163.com/dy/article/L385D6AU05118BEE.html" target="_blank" rel="noopener">163.com AIGC 早报</a>
+      </div>
+    </article>
+
+    <article class="news-item reveal d6">
+      <div class="num">06</div>
+      <div class="body">
+        <span class="cat funding">M&amp;A</span>
+        <h3>Apple 接近收购计算机视觉初创 Prompt AI <span class="en">／ Smart-home acqui-hire</span></h3>
+        <p>Apple 正在敲定对 Prompt AI 的"acqui-hire"式收购，后者 11 人团队研发的 Seemour 平台可识别家居摄像头中的人物、宠物与物体并生成自然语言描述。技术将强化 HomeKit 生态，直接对标 Google Nest 与 Amazon Ring，争夺 <b>1500 亿美元智能家居市场</b>。</p>
+      </div>
+      <div class="src">
+        <div class="label">Source</div>
+        <a href="https://ai-damn.com/apple-nears-deal-to-acquire-ai-startup-prompt-ai-1760310992680" target="_blank" rel="noopener">ai-damn.com</a><br>
+        <a href="https://www.cnbc.com" target="_blank" rel="noopener">CNBC</a>
+      </div>
+    </article>
+
+    <article class="news-item reveal d7">
+      <div class="num">07</div>
+      <div class="body">
+        <span class="cat product">Product</span>
+        <h3>OpenAI 推出企业级智能体平台 Presence <span class="en">／ 75% calls auto-resolved</span></h3>
+        <p>OpenAI 上线 Presence 企业 AI 智能体平台，限定单任务范围、由 OpenAI 工程师与系统集成商定制部署，并接入 Codex 持续优化行为。OpenAI 自身客服数据显示 <b>75% 来电被自动解决</b>，Codex 反馈闭环在 10 天内将人工转接率降低 15 个百分点，BBVA Mexico 为首批合作伙伴。</p>
+      </div>
+      <div class="src">
+        <div class="label">Source</div>
+        <a href="https://ainews.it/openai-presence-agenti-ai-in-azienda-google-arranca-su-gemini-3-5-pro/" target="_blank" rel="noopener">ainews.it</a>
+      </div>
+    </article>
+
+    <article class="news-item reveal d8">
+      <div class="num">08</div>
+      <div class="body">
+        <span class="cat research">Open Source</span>
+        <h3>蚂蚁集团发布 Ling-3.0-Flash <span class="en">／ 124B MoE, 5.1B active</span></h3>
+        <p>蚂蚁 inclusionAI 实验室发布 Ling-3.0-Flash：124B 参数 MoE 模型，每 token 仅激活 <b>约 5.1B 参数</b>，宣称在多数公开基准上对标自家万亿参数旗舰。采用原生混合线性注意力与集群级分层缓存，长输入首 token 延迟降低 <b>60–80%</b>，8 月 3 日前 API 免费，之后开源权重。</p>
+      </div>
+      <div class="src">
+        <div class="label">Source</div>
+        <a href="https://www.businesswire.com/news/home/20260726584441/en/Ant-Group-Unveils-Ling-3.0-Flash-Delivering-Top-Tier-Performance-at-a-Fraction-of-the-Parameter-Scale" target="_blank" rel="noopener">businesswire.com</a>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- TREND COMMENTARY -->
+  <section class="trend reveal d2">
+    <h2>今日趋势点评 <span class="em">／ Daily Take</span></h2>
+    <p>
+      今日 AI 行业呈现 <b>技术突破—资本整合—监管落地</b> 三线并进的罕见共振：OpenAI Astra 在纯数学领域拿下 27 年未解的标志性难题，并以约 2000 美元的计算成本与机器可验证证书，预示前沿模型正从"会答题"走向"能做研究"；与此同时，SpaceX 吞并 xAI 与单日数十亿美元融资显示资本加速向算力、推理芯片与垂直智能体集中。
+    </p>
+    <p>
+      而欧盟《AI 法案》的全面生效，则把合规成本正式写进全球 AI 商业化的方程式——透明度、深度伪造标识、GPAI 系统性风险义务与最高全球营收 7% 的罚款，意味着企业"先跑再说"的窗口正在关闭。三股力量叠加，标志着 AI 行业从"模型竞赛"迈入 <b>"科研能力 + 资本纵深 + 合规壁垒"</b> 的三维竞争阶段。
+    </p>
+    <div class="signature">— AI Daily Editorial · 2026.08.02 · Shanghai</div>
+  </section>
+
+  <footer>
+    <div class="foot-row">
+      <span class="l">© AI DAILY 2026 · Curated Industry Brief</span>
+      <span class="r">"The future, summarized daily."</span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  // Lazy reveal on scroll for items beyond initial viewport
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.style.animationPlayState = 'running';
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:0.12});
+  document.querySelectorAll('.news-item').forEach(el=>{
+    io.observe(el);
+  });
+</script>
+
+</body>
+</html>
