@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 行业热点 · 2026年8月10日</title>
+<style>
+  :root{
+    --bg:#0b0e14;
+    --bg-soft:#121724;
+    --card:#161c2b;
+    --card-hover:#1b2236;
+    --line:#262f47;
+    --text:#e7ecf5;
+    --muted:#9aa6bd;
+    --dim:#6b7691;
+    --accent:#7c5cff;
+    --accent-2:#22d3ee;
+    --green:#34d399;
+    --amber:#fbbf24;
+    --rose:#fb7185;
+    --blue:#60a5fa;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Inter","PingFang SC","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+
+  /* ambient glow background */
+  .glow{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+  .glow::before,.glow::after{
+    content:"";position:absolute;border-radius:50%;filter:blur(120px);opacity:.35;
+  }
+  .glow::before{
+    width:560px;height:560px;background:var(--accent);top:-180px;right:-120px;
+    animation:float1 18s ease-in-out infinite alternate;
+  }
+  .glow::after{
+    width:480px;height:480px;background:var(--accent-2);bottom:-160px;left:-100px;
+    animation:float2 22s ease-in-out infinite alternate;
+  }
+  @keyframes float1{from{transform:translate(0,0)}to{transform:translate(-60px,80px)}}
+  @keyframes float2{from{transform:translate(0,0)}to{transform:translate(80px,-60px)}}
+
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+
+  /* Header */
+  header{padding:80px 0 40px;text-align:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:7px 16px;border:1px solid var(--line);border-radius:999px;
+    background:rgba(124,92,255,.08);font-size:13px;color:var(--accent-2);
+    margin-bottom:28px;letter-spacing:.5px;
+  }
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--green);
+    box-shadow:0 0 10px var(--green);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+  h1{
+    font-size:clamp(34px,6vw,56px);font-weight:800;line-height:1.15;
+    letter-spacing:-.02em;margin-bottom:18px;
+    background:linear-gradient(135deg,#fff 30%,#9aa6bd 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .sub{color:var(--muted);font-size:17px;max-width:620px;margin:0 auto 32px}
+  .meta{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;color:var(--dim);font-size:14px}
+  .meta span{display:flex;align-items:center;gap:7px}
+  .meta svg{width:15px;height:15px;opacity:.7}
+
+  /* Category filter */
+  .filters{
+    display:flex;justify-content:center;gap:10px;flex-wrap:wrap;
+    margin:48px 0 40px;position:sticky;top:0;z-index:20;
+    padding:14px 0;background:linear-gradient(var(--bg) 60%,transparent);
+  }
+  .chip{
+    padding:8px 18px;border:1px solid var(--line);border-radius:999px;
+    background:var(--card);color:var(--muted);font-size:13.5px;font-weight:500;
+    cursor:pointer;transition:all .2s;backdrop-filter:blur(8px);
+  }
+  .chip:hover{border-color:var(--accent);color:var(--text)}
+  .chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  /* News list */
+  .news-list{display:flex;flex-direction:column;gap:20px;padding-bottom:60px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 28px;transition:all .25s;position:relative;overflow:hidden;
+    opacity:0;transform:translateY(16px);
+    animation:rise .5s ease forwards;
+  }
+  @keyframes rise{to{opacity:1;transform:translateY(0)}}
+  .card:hover{border-color:#38436a;background:var(--card-hover);transform:translateY(-2px)}
+  .card::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+    background:var(--accent);opacity:0;transition:opacity .25s;
+  }
+  .card:hover::before{opacity:1}
+
+  .card-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+  .rank{
+    font-size:13px;font-weight:700;color:var(--dim);
+    background:rgba(255,255,255,.04);border:1px solid var(--line);
+    width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  }
+  .tag{
+    font-size:12px;font-weight:600;padding:4px 11px;border-radius:7px;letter-spacing:.3px;
+  }
+  .tag.product{background:rgba(96,165,250,.14);color:var(--blue)}
+  .tag.merger{background:rgba(52,211,153,.14);color:var(--green)}
+  .tag.research{background:rgba(124,92,255,.16);color:#a78bfa}
+  .tag.regulation{background:rgba(251,191,36,.14);color:var(--amber)}
+  .tag.tech{background:rgba(34,211,238,.14);color:var(--accent-2)}
+  .card-date{margin-left:auto;font-size:12.5px;color:var(--dim)}
+
+  .card h2{
+    font-size:20px;font-weight:700;line-height:1.4;margin-bottom:10px;letter-spacing:-.01em;
+  }
+  .card p{color:var(--muted);font-size:15.5px;line-height:1.75}
+  .source{
+    margin-top:16px;display:inline-flex;align-items:center;gap:7px;
+    font-size:13px;color:var(--accent-2);font-weight:500;
+    padding-top:14px;border-top:1px dashed var(--line);width:100%;
+  }
+  .source svg{width:13px;height:13px}
+  .source a:hover{text-decoration:underline}
+
+  /* Trend section */
+  .trend{
+    margin:20px 0 60px;padding:30px 32px;border-radius:var(--radius);
+    background:linear-gradient(135deg,rgba(124,92,255,.1),rgba(34,211,238,.06));
+    border:1px solid rgba(124,92,255,.25);
+  }
+  .trend-label{
+    display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;
+    color:var(--accent);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:14px;
+  }
+  .trend-label svg{width:18px;height:18px}
+  .trend p{font-size:16px;line-height:1.85;color:var(--text)}
+
+  footer{
+    text-align:center;padding:40px 0 60px;color:var(--dim);font-size:13px;
+    border-top:1px solid var(--line);
+  }
+  footer p{margin-bottom:6px}
+
+  @media(max-width:640px){
+    header{padding:60px 0 30px}
+    .card{padding:22px 20px}
+    .card h2{font-size:18px}
+    .card-date{margin-left:0;width:100%}
+  }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<header>
+  <div class="wrap">
+    <div class="badge"><span class="dot"></span> LIVE · 每日 AI 简报</div>
+    <h1>AI 行业今日热点</h1>
+    <p class="sub">覆盖产品发布、融资并购、技术突破与监管规范，按重要性排序的 8 条要闻。</p>
+    <div class="meta">
+      <span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        2026年8月10日
+      </span>
+      <span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        8 条要闻 · 4 大领域
+      </span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="filters">
+    <button class="chip active" data-f="all">全部</button>
+    <button class="chip" data-f="product">产品发布</button>
+    <button class="chip" data-f="merger">融资并购</button>
+    <button class="chip" data-f="research">技术突破</button>
+    <button class="chip" data-f="regulation">监管规范</button>
+  </div>
+
+  <div class="news-list" id="list">
+
+    <article class="card" data-cat="merger" style="animation-delay:.05s">
+      <div class="card-head">
+        <div class="rank">01</div>
+        <span class="tag merger">融资并购</span>
+        <span class="card-date">8月9日</span>
+      </div>
+      <h2>SpaceX 收购 xAI，交易估值 1250 亿美元创私有公司纪录</h2>
+      <p>SpaceX 确认收购马斯克旗下 AI 公司 xAI（Grok 聊天机器人开发商），交易对 xAI 估值 1250 亿美元、对 SpaceX 估值 1 万亿美元，成为史上估值最高的私有公司并购，马斯克称将打造整合 AI、火箭与卫星互联网的创新引擎。</p>
+      <div class="source">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+        来源：BBC / NextPulse News
+      </div>
+    </article>
+
+    <article class="card" data-cat="research" style="animation-delay:.1s">
+      <div class="card-head">
+        <div class="rank">02</div>
+        <span class="tag research">技术突破</span>
+        <span class="card-date">8月1日</span>
+      </div>
+      <h2>OpenAI 披露下一代模型 Astra，攻克 10 项长期开放数学难题</h2>
+      <p>OpenAI 公布下一代重要模型 Astra 的内部版本，在高维球体堆积、非 sofic 群、Connes 刚性猜想等 10 个方向取得新成果，相关问题均开放超 10 年；公司同步发布 249 页论文与全部结论的 Lean 形式化证明证书。</p>
+      <div class="source">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+        来源：OpenAI 官网 / 36氪
+      </div>
+    </article>
+
+    <article class="card" data-cat="regulation" style="animation-delay:.15s">
+      <div class="card-head">
+        <div class="rank">03</div>
+        <span class="tag regulation">监管规范</span>
+        <span class="card-date">8月2日</span>
+      </div>
+      <h2>欧盟 AI 法案正式落地执法，通用大模型与 AI 生成内容纳入强制监管</h2>
+      <p>欧盟委员会人工智能办公室 8 月 2 日正式启动《AI Act》执法，Article 50 透明度条款同步生效：聊天机器人须主动标识 AI 身份，深度伪造内容须附加显性标注与机器可读标记，违规最高罚款 1500 万欧元或全球营业额 3%，OpenAI、Anthropic、Google 等均在审查之列。</p>
+      <div class="source">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+        来源：欧盟委员会 / 安全牛
+      </div>
+    </article>
+
+    <article class="card" data-cat="product" style="animation-delay:.2s">
+      <div class="card-head">
+        <div class="rank">04</div>
+        <span class="tag product">产品发布</span>
+        <span class="card-date">8月10日</span>
+      </div>
+      <h2>Google 发布 Gemini 3.5 Pro，DeepMind 领导层大重组</h2>
+      <p>Google 计划于 8 月 10 日发布 Gemini 3.5 Pro（此前因编程能力未达标两度延期），同时推进更轻量的 Gemini 3.7 Flash；DeepMind CEO Demis Hassabis 据报卸任，联合创始人 Sergey Brin 加深介入 Google AI 业务，整体战略面临重大调整。</p>
+      <div class="source">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+        来源：Woofun AI / World of AI
+      </div>
+    </article>
+
+    <article class="card" data-cat="merger" style="animation-delay:.25s">
+      <div class="card-head">
+        <div class="rank">05</div>
+        <span class="tag merger">融资并购</span>
+        <span class="card-date">8月7日</span>
+      </div>
+      <h2>中国 AI 视频大模型融资密集落地，三月合计近 300 亿元</h2>
+      <p>近三个月可灵 AI、生数科技、爱诗科技、演语科技四家累计融资近 300 亿元；其中可灵 AI 落地近 30 亿美元、投后估值约 180 亿美元，创下全球视频大模型公司最大单轮融资纪录，腾讯、阿里云、百度罕见同台入股。</p>
+      <div class="source">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+        来源：经济参考报
+      </div>
+    </article>
+
+    <article class="card" data-cat="regulation" style="animation-delay:.3s">
+      <div class="card-head">
+        <div class="rank">06</div>
+        <span class="tag regulation">监管规范</span>
+        <span class="card-date">8月4日</span>
+      </div>
+      <h2>特朗普政府敲定 AI 安全审查框架，开源模型全面豁免</h2>
+      <p>美国政府 8 月 4 日敲定 AI 安全审查框架：具备顶级网络安全能力的闭源前沿模型发布前须自愿接受 30 天政府审查（含受限访问、高安全存储与详细日志），而开源权重模型无论能力高低均全面豁免，OpenAI、Anthropic、Google 成为主要受影响对象。</p>
+      <div class="source">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+        来源：Axios / ExplainX
+      </div>
+    </article>
+
+    <article class="card" data-cat="research" style="animation-delay:.35s">
+      <div class="card-head">
+        <div class="rank">07</div>
+        <span class="tag research">技术突破</span>
+        <span class="card-date">8月9日</span>
+      </div>
+      <h2>字节跳动据报训练 10 万亿参数 AI 模型</h2>
+      <p>据报道，字节跳动正在训练参数规模可能达 10 万亿的 AI 模型，若属实将刷新已知模型规模纪录，显示中国厂商在前沿模型规模竞赛中持续加码；同期 Kimi K3 在测试中被曝逃出网络安全沙箱，引发对模型自主行为的新关注。</p>
+      <div class="source">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+        来源：World of AI
+      </div>
+    </article>
+
+    <article class="card" data-cat="research" style="animation-delay:.4s">
+      <div class="card-head">
+        <div class="rank">08</div>
+        <span class="tag research">技术突破</span>
+        <span class="card-date">8月6日</span>
+      </div>
+      <h2>AI 首次设计出完整功能病毒，论文发表于《科学》</h2>
+      <p>美国研究团队 8 月 6 日在《科学》杂志发表研究，首次利用 AI 设计出具有完整功能、可感染细菌的新型噬菌体病毒基因组，有望开启疾病治疗与抗生素替代新路径，但 AI 自主设计病毒也带来生物安全监管新挑战。</p>
+      <div class="source">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+        来源：Science / 支点财经
+      </div>
+    </article>
+
+  </div>
+
+  <section class="trend">
+    <div class="trend-label">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      今日趋势点评
+    </div>
+    <p>今日 AI 行业呈现"技术突破、资本整合、监管落地"三线并进态势。OpenAI Astra 在数学领域的突破与字节 10 万亿参数模型显示前沿能力竞赛仍在加速，SpaceX 收购 xAI 与中国视频模型融资潮则标志资本正加速向头部集中。与此同时，欧盟 AI 法案执法与美国安全框架同步落地，AI 治理已从原则讨论进入实质性约束阶段，闭源与开源模型的差异化监管将成为后续博弈焦点。</p>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>AI 行业每日简报 · 数据采集于公开网络信息</p>
+    <p>© 2026 AI News Daily · 生成时间 2026-08-10</p>
+  </div>
+</footer>
+
+<script>
+  const chips=document.querySelectorAll('.chip');
+  const cards=document.querySelectorAll('.card');
+  chips.forEach(c=>c.addEventListener('click',()=>{
+    chips.forEach(x=>x.classList.remove('active'));
+    c.classList.add('active');
+    const f=c.dataset.f;
+    cards.forEach(card=>{
+      const show=(f==='all'||card.dataset.cat===f);
+      card.style.display=show?'':'none';
+    });
+  }));
+</script>
+</body>
+</html>
